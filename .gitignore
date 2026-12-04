@@ -1,0 +1,15 @@
+target/
+# The Node addon that api/scripts/native-addon.mjs builds into the package.
+/api/node/layerfs.node
+/target-linux/
+/eval/runs/
+/eval/datasets/
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Benchmark runs are immutable local evidence and may contain large databases.
+benchmark-results/*
+!benchmark-results/fs-bench-pro/
+benchmark-results/fs-bench-pro/*
+!benchmark-results/fs-bench-pro/optimization-history.md

@@ -1,0 +1,221 @@
+//! One producer's bounded pending, framing and reconstruction state.
+use super::publish::seal::Packer;
+use crate::{
+    encoding::{
+        delta::{
+            candidates::Candidates,
+            read::ChainCounters,
+            select::{DeltaCounters, DepthCache, LosingBases},
+        },
+        pool::PoolReader,
+        regions::RegionPool,
+        CompressionWorkspace, DecompressionWorkspace, GroupCache,
+    },
+    error::StorageResult,
+    location::SignatureRow,
+    policy::{SAVE_PENDING_BASE_BYTES, SAVE_RESOLVED_CACHE_BYTES},
+    save::{prepare::resolved::Resolved, PendingBatch, SaveProfile},
+    storage::Storage,
+};
+use layerfs_content::inode_leaf::INODE_VALUE_BYTES;
+use std::{
+    cell::{RefCell, RefMut},
+    collections::BTreeMap,
+    ops::{Deref, DerefMut},
+};
+
+/// Encode and decode regions of finished Saves, kept for the next Save
+/// (F-043), as many as concurrent Saves need ([`RegionPool`]).
+static IDLE_ENCODE: RegionPool = RegionPool::new();
+static IDLE_DECODE: RegionPool = RegionPool::new();
+
+/// A codec workspace built in a plain region.
+pub(super) trait Region: Sized {
+    fn fresh() -> StorageResult<Self>;
+    fn in_region(region: Vec<u64>) -> StorageResult<Self>;
+    fn into_region(self) -> Option<Vec<u64>>;
+}
+impl Region for CompressionWorkspace {
+    fn fresh() -> StorageResult<Self> {
+        Self::new()
+    }
+    fn in_region(region: Vec<u64>) -> StorageResult<Self> {
+        Self::in_region(region)
+    }
+    fn into_region(self) -> Option<Vec<u64>> {
+        Some(self.into_region())
+    }
+}
+impl Region for DecompressionWorkspace {
+    fn fresh() -> StorageResult<Self> {
+        Self::new()
+    }
+    fn in_region(region: Vec<u64>) -> StorageResult<Self> {
+        Self::in_region(region)
+    }
+    fn into_region(self) -> Option<Vec<u64>> {
+        self.into_region()
+    }
+}
+
+/// A Save's workspace; its region returns to `idle` when dropped.
+pub(super) struct Kept<W: Region> {
+    workspace: Option<W>,
+    idle: &'static RegionPool,
+}
+impl<W: Region> Kept<W> {
+    fn new(idle: &'static RegionPool) -> StorageResult<Self> {
+        let region = idle.borrow();
+        // Made before the workspace, so a failed build still ends the borrow.
+        let mut kept = Self {
+            workspace: None,
+            idle,
+        };
+        kept.workspace = Some(match region {
+            Some(region) => W::in_region(region)?,
+            None => W::fresh()?,
+        });
+        Ok(kept)
+    }
+}
+impl<W: Region> Deref for Kept<W> {
+    type Target = W;
+    fn deref(&self) -> &W {
+        self.workspace.as_ref().expect("workspace until drop")
+    }
+}
+impl<W: Region> DerefMut for Kept<W> {
+    fn deref_mut(&mut self) -> &mut W {
+        self.workspace.as_mut().expect("workspace until drop")
+    }
+}
+impl<W: Region> Drop for Kept<W> {
+    fn drop(&mut self) {
+        self.idle
+            .give_back(self.workspace.take().and_then(W::into_region));
+    }
+}
+
+/// Acknowledged admission and physical-selection counts; diagnostics, not timing.
+#[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
+pub struct WriteOutcome {
+    /// New object locators acknowledged by registration.
+    pub inserted: u64,
+    /// Exact canonical reuses, including first-wins races.
+    pub reused: u64,
+    /// New objects selected as FULL.
+    pub full_records: u64,
+    /// New objects selected as PREFIX.
+    pub prefix_records: u64,
+    /// Complete immutable packs acknowledged by registration.
+    pub packs: u64,
+    /// Canonical bytes of new acknowledged objects.
+    pub canonical_bytes: u64,
+    /// Complete newly published pack bodies, including first-wins race leftovers.
+    pub stored_bytes: u64,
+    /// Complete newly published metadata-domain pack bytes.
+    pub metadata_bytes: u64,
+    /// Actual pooled selection and value assignment counts, including race trials.
+    pub pool: crate::save::PoolCounters,
+    /// Actual payload delta selection counts and stored depths.
+    pub delta: DeltaCounters,
+}
+
+pub(super) struct State<'a> {
+    pub(super) storage: &'a Storage,
+    pub(super) pending: PendingBatch,
+    pub(super) candidates: RefMut<'a, Candidates>,
+    pub(super) signatures: RefCell<BTreeMap<usize, SignatureRow>>,
+    pub(super) packer: Packer,
+    pub(super) compression: Kept<CompressionWorkspace>,
+    pub(super) decode: Kept<DecompressionWorkspace>,
+    pub(super) groups: GroupCache,
+    pub(super) packs: crate::encoding::PackCache,
+    pub(super) pool: PoolReader,
+    /// Canonical bytes this Save resolved, within a byte bound.
+    pub(super) resolved: Resolved,
+    /// Canonical bytes of whole-file objects this Save stored FULL, within
+    /// [`crate::store::policy::SAVE_PENDING_BASE_BYTES`]: the bases the
+    /// similarity ring may propose before they are published (#810).
+    pub(super) stored_full: Resolved,
+    /// Whole-file objects waiting for this Save to publish their delta base.
+    pub(super) deferred: super::prepare::deferred::Deferred,
+    /// Values this Save assigned and has not published yet, by ordinal.
+    pub(super) values: BTreeMap<u32, [u8; INODE_VALUE_BYTES]>,
+    /// Fingerprint of each value this Save assigned and the ordinal it got.
+    /// A candidate filter only: full value bytes decide equality.
+    pub(super) value_memo: BTreeMap<u64, u32>,
+    pub(super) pool_stats: crate::save::PoolCounters,
+    pub(super) next_ordinal: u64,
+    pub(super) ordinal_end: u64,
+    /// Set by `Save::finish`: the last publication releases the ordinal
+    /// tail past the prefix the handle keeps.
+    pub(super) finishing: bool,
+    pub(super) captured_output: bool,
+    /// Every publication of this Save goes through the provider's fenced
+    /// flight where it is eligible, with the ordinary publication's custody
+    /// (`Save::publishing_in_flights`, #818 I3c). Keeps no payloads.
+    pub(super) flights: bool,
+    pub(super) depths: DepthCache,
+    pub(super) losing: LosingBases,
+    pub(super) chain: ChainCounters,
+    pub(super) chain_total: ChainCounters,
+    pub(super) delta: DeltaCounters,
+    pub(super) profile: SaveProfile,
+    pub(super) outcome: WriteOutcome,
+    pub(super) next_pack: i64,
+    pub(super) pack_end: i64,
+    /// The ordinal release attached to a publication not acknowledged yet:
+    /// its end is the block's while the release has not applied.
+    pub(super) unapplied_release: Option<(u32, usize)>,
+    /// A write of this Save (a reservation or a publication) ended with an
+    /// unknown outcome: an unfinished Save then keeps no id for the handle.
+    pub(super) write_uncertain: bool,
+}
+impl<'a> State<'a> {
+    pub(super) fn new(storage: &'a Storage) -> StorageResult<Self> {
+        // The candidate ring loads at its first use, not here (#352 record
+        // 034, S1-b; `Candidates::ensure_loaded`).
+        let mut candidates = storage
+            .candidates
+            .try_borrow_mut()
+            .map_err(|_| crate::StorageError::Integrity("one save per storage handle"))?;
+        candidates.begin_save();
+        let mut state = Self {
+            storage,
+            pending: PendingBatch::new(storage.capacities()),
+            candidates,
+            signatures: RefCell::new(BTreeMap::new()),
+            packer: Packer::new(),
+            compression: Kept::new(&IDLE_ENCODE)?,
+            decode: Kept::new(&IDLE_DECODE)?,
+            groups: GroupCache::new(),
+            packs: crate::encoding::PackCache::new(),
+            pool: PoolReader::new(),
+            resolved: Resolved::new(SAVE_RESOLVED_CACHE_BYTES),
+            stored_full: Resolved::new(SAVE_PENDING_BASE_BYTES),
+            deferred: Default::default(),
+            values: BTreeMap::new(),
+            value_memo: BTreeMap::new(),
+            pool_stats: crate::save::PoolCounters::default(),
+            next_ordinal: 0,
+            ordinal_end: 0,
+            finishing: false,
+            captured_output: false,
+            flights: false,
+            depths: DepthCache::new(),
+            losing: LosingBases::new(),
+            chain: ChainCounters::default(),
+            chain_total: ChainCounters::default(),
+            delta: DeltaCounters::default(),
+            profile: SaveProfile::default(),
+            outcome: WriteOutcome::default(),
+            unapplied_release: None,
+            write_uncertain: false,
+            next_pack: 0,
+            pack_end: 0,
+        };
+        state.reserve_initial()?;
+        Ok(state)
+    }
+}
