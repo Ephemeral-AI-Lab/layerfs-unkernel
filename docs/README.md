@@ -2,6 +2,11 @@
 
 > **Status:** Current documentation entry point; LayerFS 2.0 is out as the pre-release `v2.0.0-rc.2`.
 
+## LayerFS on unkernel
+
+- [Browser architecture and Workspaces](unkernel/README.md)
+- [Benchmarks, memory, and acceptance](unkernel/measurements.md)
+
 ## LayerFS 2.0 (pre-release `v2.0.0-rc.2`)
 
 - [2.0.0 pre-release record](release-notes/2.0.0/README.md): what changed since
