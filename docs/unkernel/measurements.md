@@ -105,6 +105,21 @@ the profile and includes waiting as well as queue handling and copies.
 The current evidence supports keeping the Normal WAL Store and the
 file-backed SQLite overlay.
 
+## Whole-workspace Cargo check
+
+In a separate experiment, Chrome ran ARM64 Cargo against all **25 LayerFS
+workspace members** with source and `target/` on the LayerFS mount. An
+empty-target run and a seeded run both reached their 94 s cutoffs. With a
+240 s cutoff, the seeded run completed in **153.3 s** after one CLI edit.
+LayerFS committed the edit, and the guest read it back. The subsequent
+bind unmount reported `target is busy`.
+
+The completed check peaked at **2,961 MiB** of renderer RSS and
+**108.3 MiB** of LayerFS wasm linear memory. These are single-run
+observations on the M3 Max. The Cargo workload is separate from the
+file-speed and Commit comparisons above.
+[Commands, case results, source pins, and receipt hashes](../../experiments/unkernel-895/workspace-cargo-check.md)
+
 ## Acceptance
 
 | Check | Observed result |

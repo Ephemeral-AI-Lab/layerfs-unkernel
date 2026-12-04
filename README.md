@@ -83,6 +83,13 @@ detached cleanly. Concurrent builds across distinct Workspaces still
 need browser qualification.
 [Measurement details and open checks](docs/unkernel/measurements.md#memory-and-cpu)
 
+A separate browser experiment checked all **25 LayerFS workspace members**
+in **153.3 s** after a one-line CLI edit with a seeded Cargo target. The
+renderer peaked at **2.89 GiB RSS**, and LayerFS wasm linear memory peaked
+at **108.3 MiB**. LayerFS committed the edit, and the guest read it back.
+The subsequent bind unmount reported `target is busy`.
+[Whole-workspace Cargo experiment](experiments/unkernel-895/workspace-cargo-check.md)
+
 ## Where to go next
 
 - [Architecture](docs/unkernel/README.md) explains the read path, Commit,

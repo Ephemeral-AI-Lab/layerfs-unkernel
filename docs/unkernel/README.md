@@ -88,6 +88,14 @@ preserves unresolved custody for inspection. The Chrome acceptance test
 recovered both a committed file and an uncommitted draft.
 [Acceptance results](measurements.md#acceptance)
 
+Compilers run as ARM64 guest processes. Cargo can read source and write
+its `target/` through the mount, and the browser can commit the resulting
+filesystem changes. A seeded whole-workspace check after a one-line
+edit took **153.3 s** on the test Mac. Editing, Git, and short checks fit
+the browser workflow. Whole-workspace builds and integration tests remain
+better suited to a native Linux runner on the evidence so far.
+[Whole-workspace Cargo experiment](../../experiments/unkernel-895/workspace-cargo-check.md)
+
 ## Shared history across tabs
 
 M5 adds a remote Store gateway and a local OPFS cache for committed
