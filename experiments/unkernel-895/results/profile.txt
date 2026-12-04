@@ -1,0 +1,135 @@
+ENV Linux 7.3.4+ aarch64 cpus=4 mem=3050840kB layerfs=layerfs 2.0.0
+RESULT create1k mount 1 278 0
+RESULT create1k exec 1 2248 0
+RESULT create1k commit 1 2685 0
+RESULT create1k unmount 1 103 0
+RESULT create1k raw_exec 1 233 0
+RESULT calls file_write 1 365 0
+RESULT calls file_write 1 337 0
+RESULT calls file_write 1 169 0
+RESULT calls file_write 1 164 0
+RESULT calls file_write 1 153 0
+RESULT calls file_read 1 61 0
+RESULT calls file_read 1 43 0
+RESULT calls file_read 1 58 0
+RESULT calls file_grep 1 1904 0
+RESULT calls commit_list 1 58 0
+RESULT read10k mount 1 157 0
+RESULT read10k walk 1 7028 0
+RESULT read10k read 1 14868 0
+RESULT read10k unmount 1 99 0
+RESULT read10k raw_exec 1 253 0
+STORE_KB 2460
+DONE
+
+[profile] 42.2 s, 4 CPUs; time 1000 Hz: 39909 user, 4169 kernel, 48602 idle samples, 76055 of 168739 ticks missed (idle or in the kernel); instructions every 1000000: 12054 samples; 0 dropped
+[profile] user samples by what backs them: 51958 a file (21 named), 0 anonymous, 5 unknown
+[profile] command            user%  kernel%  insn%
+[profile] layerfs            27.4%     1.5%  47.2%
+[profile] fuser-0            25.6%     1.4%  21.2%
+[profile] fuser-1            25.0%     1.5%  20.9%
+[profile] layerfs-commit-     5.2%     0.2%   5.5%
+[profile] cat                 0.7%     1.3%   0.2%
+[profile] bash                1.4%     0.4%   0.7%
+[profile]  time%  insn%  ratio  procs  file
+[profile]  53.4%  35.3%   1.51      1  /data/lfs/bin/layerfs-daemon
+[profile]  26.4%  41.8%   0.63     28  /data/lfs/bin/layerfs
+[profile]  16.3%  20.7%   0.79    105  /usr/lib/aarch64-linux-gnu/libc.so.6
+[profile]   1.5%   1.2%   1.19    160  /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1
+[profile]   1.1%   0.4%   2.80     59  /usr/bin/bash
+[profile]   0.5%   0.2%   1.89      4  /usr/bin/find
+[profile]   0.2%   0.0%   6.49      4  /usr/bin/cat
+[profile]   0.2%   0.1%   1.40      3  /usr/bin/cp
+[profile]  time%  insn%  ratio  procs  page of file (over processes)
+[profile]   2.9%   1.8%   1.60     42  /usr/lib/aarch64-linux-gnu/libc.so.6+0x96000  __default_morecore?
+[profile]   2.0%   2.7%   0.74     30  /usr/lib/aarch64-linux-gnu/libc.so.6+0xa3000  __xpg_strerror_r?
+[profile]   2.0%   6.6%   0.30     30  /usr/lib/aarch64-linux-gnu/libc.so.6+0xa4000  __xpg_strerror_r?
+[profile]   1.8%   2.9%   0.63     41  /usr/lib/aarch64-linux-gnu/libc.so.6+0x98000  __libc_free
+[profile]   1.7%   0.6%   2.98      1  /data/lfs/bin/layerfs-daemon+0x6d3000  _ZN15layerfs_overlay7backing7metrics12DatabaseWork10accumulate17h0bbf9fd02d268b7bE
+[profile]   1.6%   2.2%   0.72     41  /usr/lib/aarch64-linux-gnu/libc.so.6+0x97000  malloc
+[profile]   1.5%   0.3%   4.82      1  /data/lfs/bin/layerfs-daemon+0xb2d000  __aarch64_ldadd8_relax
+[profile]   1.2%   0.7%   1.83     24  /usr/lib/aarch64-linux-gnu/libc.so.6+0x93000  timer_settime?
+[profile]   1.1%   1.3%   0.81     11  /data/lfs/bin/layerfs+0xf4a000  sqlite3VdbeExec
+[profile]   1.0%   1.3%   0.80     35  /usr/lib/aarch64-linux-gnu/libc.so.6+0x95000  __default_morecore?
+[profile]   0.8%   0.3%   3.13      1  /data/lfs/bin/layerfs-daemon+0x60000  _init
+[profile]   0.8%   2.4%   0.35      6  /data/lfs/bin/layerfs+0xeb6000  sqlite3VdbeRecordCompareWithSkip
+[profile]   0.7%   0.4%   1.71      1  /data/lfs/bin/layerfs-daemon+0x81c000  sqlite3VdbeExec
+[profile]   0.7%   1.3%   0.57      1  /data/lfs/bin/layerfs-daemon+0xa9d000  _ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h1aaadecbdc3ccf75E
+[profile]   0.7%   0.2%   2.95      1  /data/lfs/bin/layerfs-daemon+0x71a000  _ZN8rusqlite5cache14StatementCache3get17h251716806034efc3E
+[profile]   0.7%   0.5%   1.37      1  /data/lfs/bin/layerfs-daemon+0x652000  _ZN11layerfs_vfs4base5cache5Cache6length17ha5d39226b4745eceE
+[profile]   0.7%   1.0%   0.70      8  /data/lfs/bin/layerfs+0xf4d000  sqlite3VdbeExec
+[profile]   0.7%   0.3%   2.18     23  /usr/lib/aarch64-linux-gnu/libc.so.6+0x143000  _dl_mcount_wrapper?
+[profile]   0.7%   0.9%   0.76      5  /data/lfs/bin/layerfs+0xefb000  sqlite3BtreeIndexMoveto
+[profile]   0.7%   1.3%   0.52      1  /data/lfs/bin/layerfs-daemon+0x789000  sqlite3VdbeRecordCompareWithSkip
+[profile]   0.7%   0.3%   2.33      1  /data/lfs/bin/layerfs-daemon+0xa53000  _ZN15layerfs_content10filesystem4tree5inode4read6lookup17hf2941417ebe48664E
+[profile]   0.6%   0.6%   1.10      1  /data/lfs/bin/layerfs-daemon+0x738000  releaseMemArray.part.0
+[profile]   0.6%   0.5%   1.25      1  /data/lfs/bin/layerfs-daemon+0xa08000  _ZN15layerfs_content10filesystem4tree5pages7decoded12DecodedPages3get17h82c4a5d218770705E
+[profile]   0.6%   2.7%   0.23      1  /data/lfs/bin/layerfs-daemon+0x8b0000  _ZN15layerfs_storage8encoding6decode13framed_record17h1ea71022257e1bf6E
+[profile]   0.6%   0.6%   0.95     12  /usr/lib/aarch64-linux-gnu/libc.so.6+0x9c000  __memcmpeq
+[profile]   0.6%   0.2%   3.66      1  /data/lfs/bin/layerfs-daemon+0x7d6000  sqlite3VdbeHalt
+[profile]   0.6%   0.1%   3.98      1  /data/lfs/bin/layerfs-daemon+0x7e0000  btreeBeginTrans
+[profile]   0.5%   0.3%   1.65     12  /data/lfs/bin/layerfs+0x109000  _init
+[profile]   0.5%   0.5%   1.04     80  /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1+0x8000  _dl_rtld_di_serinfo?
+[profile]   0.5%   0.8%   0.67      5  /data/lfs/bin/layerfs+0xfe9000  _ZN5alloc11collections5btree3map25BTreeMap$LT$K$C$V$C$A$GT$6insert17hdf6ce5c8b88f81e1E
+[profile]   0.5%   0.2%   3.23      1  /data/lfs/bin/layerfs-daemon+0x71d000  sqlite3_mutex_leave
+[profile]   0.5%   0.2%   2.73      1  /data/lfs/bin/layerfs-daemon+0x71c000  _ZN4core3str21_$LT$impl$u20$str$GT$12trim_matches17ha3092e81cc8a4082E
+[profile]   0.5%   0.1%   6.19      1  /data/lfs/bin/layerfs-daemon+0x6b3000  _ZN15layerfs_overlay7backing7metrics5query17h369c34388e015238E
+[profile]   0.5%   0.9%   0.52      5  /data/lfs/bin/layerfs+0x12ef000  _ZN6blake36Hasher8finalize17h6683d89d8621930bE
+[profile]   0.5%   0.1%   5.80      1  /data/lfs/bin/layerfs-daemon+0x1d5000  _ZN12layerfs_fuse7request5state16KernelFilesystem6submit28_$u7b$$u7b$closure$u7d$$u7d$17hb0071d54e3f4c984E
+[profile]   0.5%   0.1%   3.83      1  /data/lfs/bin/layerfs-daemon+0x7d2000  allocateCursor
+[profile]   0.5%   0.3%   1.42      1  /data/lfs/bin/layerfs-daemon+0xb07000  _ZN3std3sys3pal4unix4time8Timespec3now17hd08f83a434ea57d4E
+[profile]   0.5%   0.4%   1.23      1  /data/lfs/bin/layerfs-daemon+0x7cd000  sqlite3BtreeIndexMoveto
+[profile]   0.5%   8.9%   0.05      1  /data/lfs/bin/layerfs-daemon+0x8d3000  _ZN15layerfs_storage4pack6layout12record_range17hadbe38f8c7f2ed7fE
+[profile]   0.5%   0.3%   1.55     17  /data/lfs/bin/layerfs+0xe4b000  sqlite3_mutex_enter
+[profile]  time%  insn%  ratio  symbol
+[profile]   4.2%   3.2%   1.31  /usr/lib/aarch64-linux-gnu/libc.so.6!__default_morecore?
+[profile]   4.0%   9.3%   0.43  /usr/lib/aarch64-linux-gnu/libc.so.6!__xpg_strerror_r?
+[profile]   3.5%   4.6%   0.75  /data/lfs/bin/layerfs!sqlite3VdbeExec
+[profile]   2.6%   1.7%   1.51  /data/lfs/bin/layerfs-daemon!sqlite3VdbeExec
+[profile]   1.4%   2.5%   0.57  /usr/lib/aarch64-linux-gnu/libc.so.6!__libc_free
+[profile]   1.3%   2.1%   0.63  /usr/lib/aarch64-linux-gnu/libc.so.6!malloc
+[profile]   1.2%   0.7%   1.88  /usr/lib/aarch64-linux-gnu/libc.so.6!timer_settime?
+[profile]   1.1%   0.5%   2.42  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_overlay7backing7metrics12DatabaseWork10accumulate17h0bbf9fd02d268b7bE
+[profile]   1.1%   0.4%   2.93  /data/lfs/bin/layerfs-daemon!_init
+[profile]   0.9%   0.1%   7.94  /data/lfs/bin/layerfs-daemon!_ZN12layerfs_fuse7request5state16KernelFilesystem6submit28_$u7b$$u7b$closure$u7d$$u7d$17hb0071d54e3f4c984E
+[profile]   0.9%   2.4%   0.37  /data/lfs/bin/layerfs!sqlite3VdbeRecordCompareWithSkip
+[profile]   0.8%   0.2%   4.36  /data/lfs/bin/layerfs-daemon!sqlite3VdbeHalt
+[profile]   0.8%   0.8%   1.04  /usr/lib/aarch64-linux-gnu/ld-linux-aarch64.so.1!_dl_rtld_di_serinfo?
+[profile]   0.8%   0.8%   0.98  /usr/lib/aarch64-linux-gnu/libc.so.6!__memcmpeq
+[profile]   0.7%   0.8%   0.85  /data/lfs/bin/layerfs!balance_nonroot
+[profile]   0.7%   0.2%   4.17  /data/lfs/bin/layerfs-daemon!btreeBeginTrans
+[profile]   0.7%   0.3%   2.18  /usr/lib/aarch64-linux-gnu/libc.so.6!_dl_mcount_wrapper?
+[profile]   0.7%   0.5%   1.29  /data/lfs/bin/layerfs!_init
+[profile]   0.6%   0.9%   0.76  /data/lfs/bin/layerfs!sqlite3BtreeIndexMoveto
+[profile]   0.6%   0.3%   2.28  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_content10filesystem4tree5inode4read6lookup17hf2941417ebe48664E
+[profile]   0.6%   0.3%   2.14  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_storage4read6source5fetch5Fetch12locate_inner17hcdb5146f0ceda45aE.llvm.11860077526007960867
+[profile]   0.6%   0.4%   1.38  ...n/layerfs-daemon!_ZN11layerfs_vfs4base5cache5Cache6length17ha5d39226b4745eceE
+[profile]   0.6%   2.7%   0.22  ...aemon!_ZN15layerfs_storage8encoding6decode13framed_record17h1ea71022257e1bf6E
+[profile]   0.6%   1.1%   0.52  /data/lfs/bin/layerfs-daemon!_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h1aaadecbdc3ccf75E
+[profile]   0.5%   0.1%   6.01  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_overlay7backing7metrics12DatabaseWork5since17h01f46ed176c9ff5dE
+[profile]   0.5%   0.2%   2.68  ...rfs-daemon!_ZN8rusqlite5cache14StatementCache10cache_stmt17h78c77e9845ddad6cE
+[profile]   0.5%   1.7%   0.32  /data/lfs/bin/layerfs!_ZN6blake38portable17compress_in_place17h021b07854acb1f27E
+[profile]   0.5%   0.4%   1.19  /data/lfs/bin/layerfs-daemon!sqlite3BtreeIndexMoveto
+[profile]   0.5%   0.1%   6.13  ...layerfs-daemon!_ZN15layerfs_overlay7backing7metrics5query17h369c34388e015238E
+[profile]   0.5%   0.2%   2.44  /data/lfs/bin/layerfs-daemon!sqlite3_step
+[profile]   0.5%   0.1%   4.67  /data/lfs/bin/layerfs-daemon!_ZN21layerfs_store_service9workspace5owner4jobs11OwnerClient3job17h82e2edb5bfa89686E
+[profile]   0.5%   0.5%   0.91  /data/lfs/bin/layerfs!sqlite3BtreeInsert
+[profile]   0.5%   0.1%   4.19  /data/lfs/bin/layerfs-daemon!__aarch64_ldadd8_relax
+[profile]   0.5%   0.2%   2.90  ...bin/layerfs-daemon!_ZN8rusqlite5cache14StatementCache3get17h251716806034efc3E
+[profile]   0.5%   0.4%   1.30  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_content10filesystem4tree5pages7decoded12DecodedPages3get17h82c4a5d218770705E
+[profile]   0.5%   0.1%   4.41  /data/lfs/bin/layerfs-daemon!__aarch64_ldadd8_rel
+[profile]   0.5%   0.1%   4.01  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_overlay6kernel5visit63_$LT$impl$u20$layerfs_overlay..backing..connection..Overlay$GT$13observe_visit17h2247f77ff60bf34aE
+[profile]   0.5%   1.1%   0.43  /data/lfs/bin/layerfs-daemon!sqlite3VdbeRecordCompareWithSkip
+[profile]   0.5%   8.9%   0.05  ...rfs-daemon!_ZN15layerfs_storage4pack6layout12record_range17hadbe38f8c7f2ed7fE
+[profile]   0.4%   9.0%   0.04  ...in/layerfs!_ZN15layerfs_storage4pack6layout12record_range17hadbe38f8c7f2ed7fE
+[profile]  time%  procs  block that ran (file+offset)                                     tier
+[profile]   1.3%      7  /usr/lib/aarch64-linux-gnu/libc.so.6!__xpg_strerror_r+0x1670?     compiled
+[profile]   0.9%     32  /usr/lib/aarch64-linux-gnu/libc.so.6!malloc+0x0                   compiled
+[profile]   0.9%      1  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_overlay7backing7metrics12DatabaseWork10accumulate17h0bbf9fd02d268b7bE+0x48  compiled
+[profile]   0.5%      1  /data/lfs/bin/layerfs-daemon!_ZN15layerfs_storage8encoding6decode13framed_record17h1ea71022257e1bf6E+0x110  decoded
+[profile]   0.5%      9  /usr/lib/aarch64-linux-gnu/libc.so.6!__xpg_strerror_r+0x760?      compiled
+[profile]   0.5%      1  /data/lfs/bin/layerfs-daemon!__aarch64_ldadd8_relax+0x0           compiled
+[profile]   0.5%      1  /data/lfs/bin/layerfs-daemon!__aarch64_ldadd8_rel+0x0             compiled
+[profile]   0.4%     25  /usr/lib/aarch64-linux-gnu/libc.so.6!__libc_free+0x94             compiled
+[profile]   0.4%      1  /data/lfs/bin/layerfs-daemon!_ZN98_$LT$alloc..vec..Vec$LT$T$GT$$u20$as$u20$alloc..vec..spec_from_iter..SpecFromIter$LT$T$C$I$GT$$GT$9from_iter17h1aaadecbdc3ccf75E+0xdc  decoded
+[profile]   0.4%      5  /data/lfs/bin/layerfs!sqlite3VdbeExec+0xb4                        compiled

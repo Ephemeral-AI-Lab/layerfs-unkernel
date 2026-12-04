@@ -1,0 +1,6 @@
+{
+  "name": "layerfs-unkernel-895",
+  "private": true,
+  "type": "module",
+  "dependencies": { "unkernel": "0.3.0-261202-b033dc7" }
+}
