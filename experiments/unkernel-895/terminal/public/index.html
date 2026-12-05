@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#147870">
+  <title>LayerFS Terminal</title>
+  <link rel="stylesheet" href="/vendor/xterm/xterm.css">
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.mjs"></script>
+</head>
+<body data-state="booting">
+  <main class="desktop" aria-label="LayerFS desktop">
+    <article class="window" id="terminal-window" aria-labelledby="window-title">
+      <header class="titlebar">
+        <span class="terminal-icon" aria-hidden="true">&gt;_</span>
+        <h1 id="window-title">LayerFS Terminal</h1>
+        <div class="window-controls">
+          <button class="window-control" id="minimize-window" type="button" aria-label="Minimize window" title="Minimize window"><span class="minimize-icon"></span></button>
+          <button class="window-control" id="maximize-window" type="button" aria-label="Maximize window" title="Maximize window" aria-pressed="false"><span class="maximize-icon"></span></button>
+        </div>
+      </header>
+
+      <div class="toolbar" role="group" aria-label="Terminal and Workspace controls">
+        <button class="tool primary" type="button" id="new-terminal" data-testid="new-terminal" disabled>
+          <span class="plus-icon" aria-hidden="true">+</span> New Terminal<span aria-hidden="true">…</span>
+        </button>
+        <div class="workspace-actions" role="group" aria-label="Active Workspace">
+          <button class="tool" type="button" id="commit-workspace" data-testid="commit-workspace" disabled>Commit<span aria-hidden="true">…</span></button>
+          <button class="tool" type="button" id="update-workspace" data-testid="update-workspace" disabled>Update</button>
+          <button class="tool" type="button" id="unmount-workspace" data-testid="unmount-workspace" disabled>Unmount</button>
+        </div>
+        <button class="tool history-toggle" id="toggle-history" type="button" data-testid="toggle-history" aria-controls="command-history" aria-pressed="true"><span class="list-icon" aria-hidden="true"></span> Commands</button>
+      </div>
+
+      <div class="tabs" id="terminal-tabs" role="tablist" aria-label="Open terminals"></div>
+
+      <div class="workspace-frame" id="workspace-frame">
+        <section class="terminal-stack" id="terminals" aria-label="Terminal panels">
+          <div class="terminal-empty" id="terminal-empty">
+            <span class="prompt-symbol" aria-hidden="true">&gt;_</span>
+            <h2 id="terminal-empty-title">Starting Linux</h2>
+            <p id="terminal-empty-message">Connecting to LayerFS.</p>
+            <button class="tool" id="restart-app" type="button" hidden>Reload app</button>
+          </div>
+        </section>
+        <aside class="command-panel" id="command-history" data-testid="command-history" aria-labelledby="commands-title">
+          <header class="commands-header">
+            <h2 id="commands-title">Command history</h2>
+            <span>Elapsed</span>
+          </header>
+          <ol class="command-list" id="command-list"></ol>
+          <p class="command-empty" id="command-empty">Commands from this shell appear here.</p>
+        </aside>
+      </div>
+
+      <footer class="statusbar">
+        <div class="active-path" id="active-path">No terminal selected</div>
+        <div class="status-message" id="status-message" role="status">Starting Linux…</div>
+        <div class="connection"><span class="status-led" id="status-led" data-status="connecting" aria-hidden="true"></span><span id="connection-label">Connecting</span></div>
+      </footer>
+    </article>
+
+    <footer class="taskbar" aria-label="Desktop taskbar">
+      <button class="task-button" id="terminal-task" type="button" aria-controls="terminal-window" aria-pressed="true"><span class="terminal-icon" aria-hidden="true">&gt;_</span> LayerFS Terminal</button>
+      <time class="clock" id="desktop-clock"></time>
+    </footer>
+  </main>
+
+  <dialog class="classic-dialog window" id="new-terminal-dialog" aria-labelledby="new-title">
+    <header class="titlebar"><h2 id="new-title">New Terminal</h2></header>
+    <form id="new-terminal-form">
+      <label for="new-project">Project</label>
+      <select id="new-project" name="project" required></select>
+      <label for="new-branch">Branch</label>
+      <select id="new-branch" name="branch" required></select>
+      <label for="new-workspace">Workspace</label>
+      <input id="new-workspace" name="workspace" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64" required>
+      <div class="dialog-actions">
+        <button class="tool primary" type="submit" data-testid="open-terminal">Open Terminal</button>
+        <button class="tool" type="button" data-close-dialog>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog class="classic-dialog window" id="commit-dialog" aria-labelledby="commit-title">
+    <header class="titlebar"><h2 id="commit-title">Commit Workspace</h2></header>
+    <form id="commit-form">
+      <p id="commit-description"></p>
+      <label for="commit-message">Message</label>
+      <input id="commit-message" name="message" maxlength="250" required>
+      <div class="dialog-actions">
+        <button class="tool primary" type="submit" data-testid="confirm-commit">Commit</button>
+        <button class="tool" type="button" data-close-dialog>Cancel</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>
