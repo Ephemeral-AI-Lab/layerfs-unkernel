@@ -1,0 +1,78 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "workspace": "pi-acceptance-mxacbc8g",
+  "interface": "Linux PTY",
+  "browser": "Chrome/158.0.8127.108",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "Fresh Chrome boots to interactive Bash",
+      "status": "PASS",
+      "ms": 1703
+    },
+    {
+      "name": "The launcher starts real Pi on its own LayerFS Workspace",
+      "status": "PASS",
+      "ms": 3948,
+      "details": {
+        "defaultWorkspace": "terminal-main-pi",
+        "selectedWorkspace": "pi-acceptance-mxacbc8g"
+      }
+    },
+    {
+      "name": "Pi Workspace is real FUSE and can open in a second shell",
+      "status": "PASS",
+      "ms": 693,
+      "details": {
+        "filesystem": "FUSE",
+        "node": "linux arm64 v22.22.3"
+      }
+    },
+    {
+      "name": "Preview serves the original fixture from the Pi Workspace",
+      "status": "PASS",
+      "ms": 655,
+      "details": {
+        "value": "LayerFS fixture: waiting",
+        "origin": "http://localhost:47672"
+      }
+    },
+    {
+      "name": "The offline model triggers actual Pi edit and Bash tools",
+      "status": "PASS",
+      "ms": 23202
+    },
+    {
+      "name": "Pi fits the narrow Chrome viewport",
+      "status": "PASS",
+      "ms": 361,
+      "details": {
+        "width": 390,
+        "left": 0,
+        "right": 390,
+        "bottom": 732
+      }
+    },
+    {
+      "name": "The independent Bash PTY sees and tests Pi's exact edits",
+      "status": "PASS",
+      "ms": 59
+    },
+    {
+      "name": "The running guest server reloads Pi’s actual edit in Preview",
+      "status": "PASS",
+      "ms": 175,
+      "details": {
+        "value": "LayerFS fixture: Pi passed",
+        "origin": "http://localhost:47672"
+      }
+    },
+    {
+      "name": "Pi can stop while its Workspace is still open in Bash",
+      "status": "PASS",
+      "ms": 118
+    }
+  ],
+  "chromeErrors": [],
+  "piStartupMs": 25357
+}

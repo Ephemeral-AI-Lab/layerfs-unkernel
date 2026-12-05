@@ -1,0 +1,46 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "browser": "Chrome/158.0.8127.108",
+  "scope": "reload",
+  "publishFixture": null,
+  "startedAt": "2026-12-05T12:00:40.489Z",
+  "checks": [
+    {
+      "name": "Chrome boots a real Linux Workspace terminal",
+      "ok": true,
+      "wallMs": 1959,
+      "details": {
+        "initialWorkspaceTab": "terminal-main",
+        "kernel": "Linux",
+        "workingDirectoryFilesystem": "FUSE"
+      }
+    },
+    {
+      "name": "same-profile page reload restores exact uncommitted Workspace bytes",
+      "ok": true,
+      "wallMs": 1477,
+      "details": {
+        "tab": "terminal-main",
+        "previousDocument": "1796472040919.72",
+        "newDocument": "1796472042974.99",
+        "reopened": "terminal-main reopened",
+        "capture": "<lab>/unkernel-desktop/evidence/terminal-browser-2026-12-05T12-00-40-487Z/reload-recovered.png"
+      }
+    },
+    {
+      "name": "browser console stays free of errors",
+      "ok": true,
+      "wallMs": 1,
+      "details": {
+        "warnings": 0,
+        "failedRequests": [],
+        "failedResponses": []
+      }
+    }
+  ],
+  "console": [],
+  "failedRequests": [],
+  "failedResponses": [],
+  "ok": true,
+  "finishedAt": "2026-12-05T12:00:44.378Z"
+}

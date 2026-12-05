@@ -5,9 +5,10 @@ Workspaces. A Bash session starts in a Workspace mount and uses ordinary
 filesystem calls. LayerFS serves those calls from the browser, where it
 keeps each Workspace's changes and its committed history on disk.
 
-> **Status:** Current general guide. The browser prototype was tested on
-> `unk/layerfs m34`. This checkout contains the original spike, the stage 1
-> plan, and the documentation for the prototype.
+> **Status:** The LayerFS Desktop experiment runs locally in Chrome with
+> the pinned M5 runtime and a Docker-hosted PostgreSQL Store.
+> [Desktop setup](experiments/unkernel-895/desktop/README.md) ·
+> [Chrome qualification](experiments/unkernel-895/desktop/evidence/QUALIFICATION.md)
 
 ## Milestones
 
@@ -17,7 +18,8 @@ keeps each Workspace's changes and its committed history on disk.
 | M1 | Measured the guest FUSE relay hop and compared browser worker placements. | Hop measured. The co-located native relay comparison reached 2.73×. |
 | M2 | Served the guest through the relay from a native LayerFS daemon outside the guest. | 2.74× Docker ARM64 |
 | M3+4 | Ran the LayerFS server as wasm in Chrome, with the local Store and Workspace overlays in OPFS. | **1.89× Docker ARM64** on the nine file phases |
-| M5 | Shared Store through a remote gateway, with committed content cached in OPFS. | Planned |
+| M5 | Shared PostgreSQL Store through a native gateway, with committed content cached in OPFS. | Passed local Chrome acceptance |
+| Desktop | Ran Workspace-backed Terminal, Pi, Browser, Files, and System in one Chrome tab. | [Chrome qualification](experiments/unkernel-895/desktop/evidence/QUALIFICATION.md) |
 
 The ratios come from separate campaigns, each with its own Docker
 baseline. [Methods and findings](docs/unkernel/measurements.md)
@@ -96,8 +98,10 @@ The subsequent bind unmount reported `target is busy`.
   reload recovery, and how multiple shells use Workspaces.
 - [Benchmarks and findings](docs/unkernel/measurements.md) gives the test
   matrix, exact source pins, and evidence locations.
-- [M5](docs/unkernel/README.md#shared-history-across-tabs) is the planned
-  remote Store gateway and OPFS cache for committed content.
+- [M5](docs/unkernel/README.md#shared-history-across-tabs) covers the
+  native Store gateway and OPFS cache for committed content.
+- [LayerFS Desktop](experiments/unkernel-895/desktop/README.md) documents
+  local lab setup and the Chrome checks for Terminal, Pi, Browser, and Files.
 - [Original spike harness](experiments/unkernel-895/README.md) documents the
   experiment that this checkout can reproduce.
 

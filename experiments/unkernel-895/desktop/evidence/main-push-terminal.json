@@ -1,0 +1,134 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "browser": "Chrome/158.0.8127.108",
+  "scope": "acceptance",
+  "publishFixture": null,
+  "startedAt": "2026-12-05T12:32:42.066Z",
+  "checks": [
+    {
+      "name": "Chrome boots a real Linux Workspace terminal",
+      "ok": true,
+      "wallMs": 2183,
+      "details": {
+        "initialWorkspaceTab": "terminal-main",
+        "kernel": "Linux",
+        "workingDirectoryFilesystem": "FUSE"
+      }
+    },
+    {
+      "name": "streaming displays a live command and elapsed time",
+      "ok": true,
+      "wallMs": 2041,
+      "details": {
+        "streaming": {
+          "result": "Running",
+          "displayDuration": "0.01 s",
+          "durationMs": null,
+          "exitCode": null
+        },
+        "elapsedUpdate": {
+          "result": "Running",
+          "displayDuration": "0.27 s",
+          "durationMs": null,
+          "exitCode": null
+        },
+        "completed": {
+          "result": "Exit 0",
+          "displayDuration": "2.01 s",
+          "durationMs": "2014.0049999952316",
+          "exitCode": "0"
+        },
+        "elapsedMs": 2014.0049999952316,
+        "screenshot": "/private/var/folders/s4/xpkmz7wn6yq97w1ls_4f_dfc0000gn/T/layerfs-unkernel-main.AXx0DWOs/experiments/unkernel-895/desktop/evidence/terminal-browser-2026-12-05T12-32-42-064Z/desktop-streaming.png"
+      }
+    },
+    {
+      "name": "Bash line editing and exit codes use real PTY input",
+      "ok": true,
+      "wallMs": 140,
+      "details": {
+        "result": "Exit 7",
+        "displayDuration": "0.00 s",
+        "durationMs": "4.039999961853027",
+        "exitCode": "7"
+      }
+    },
+    {
+      "name": "Ctrl+C interrupts a foreground Linux process",
+      "ok": true,
+      "wallMs": 208,
+      "details": {
+        "result": "Exit 130",
+        "displayDuration": "0.06 s",
+        "durationMs": "63.080000042915344",
+        "exitCode": "130"
+      }
+    },
+    {
+      "name": "alternate terminal screen restores the shell buffer",
+      "ok": true,
+      "wallMs": 2072,
+      "details": {
+        "result": "Exit 0",
+        "displayDuration": "2.01 s",
+        "durationMs": "2014.1150000095367",
+        "exitCode": "0"
+      }
+    },
+    {
+      "name": "separate Workspaces isolate drafts and terminal tabs keep their buffers",
+      "ok": true,
+      "wallMs": 499,
+      "details": {
+        "firstTab": "terminal-main",
+        "secondTab": "acceptance-mxae7olt"
+      }
+    },
+    {
+      "name": "a second Bash PTY can share a mounted Workspace",
+      "ok": true,
+      "wallMs": 366,
+      "details": {
+        "sharedWorkspace": "acceptance-mxae7olt",
+        "terminals": 3
+      }
+    },
+    {
+      "name": "command history can collapse for terminal-only mode",
+      "ok": true,
+      "wallMs": 111,
+      "details": "/private/var/folders/s4/xpkmz7wn6yq97w1ls_4f_dfc0000gn/T/layerfs-unkernel-main.AXx0DWOs/experiments/unkernel-895/desktop/evidence/terminal-browser-2026-12-05T12-32-42-064Z/desktop-terminal.png"
+    },
+    {
+      "name": "narrow desktop preserves terminal and keyboard access",
+      "ok": true,
+      "wallMs": 389,
+      "details": {
+        "layout": {
+          "screen": 390,
+          "documentWidth": 390,
+          "terminalWidth": 368,
+          "terminalHeight": 369.140625,
+          "controlLeft": 9,
+          "controlRight": 145.03125
+        },
+        "screenshot": "/private/var/folders/s4/xpkmz7wn6yq97w1ls_4f_dfc0000gn/T/layerfs-unkernel-main.AXx0DWOs/experiments/unkernel-895/desktop/evidence/terminal-browser-2026-12-05T12-32-42-064Z/narrow-terminal.png"
+      }
+    },
+    {
+      "name": "browser console stays free of errors",
+      "ok": true,
+      "wallMs": 1,
+      "details": {
+        "warnings": 0,
+        "failedRequests": [],
+        "failedResponses": []
+      }
+    }
+  ],
+  "console": [],
+  "failedRequests": [],
+  "failedResponses": [],
+  "ok": true,
+  "finishedAt": "2026-12-05T12:32:51.158Z"
+}

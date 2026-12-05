@@ -1,0 +1,106 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "mode": "native",
+  "verdict": "BLOCKED",
+  "browser": "Chrome/158.0.8127.108",
+  "startedAt": "2026-12-05T11:43:11.173Z",
+  "checks": [
+    {
+      "name": "Keyboard Start opens System from the Bash window",
+      "verdict": "PASS",
+      "ms": 79,
+      "details": {
+        "active": "System",
+        "keyboard": "Alt+Space, End, Enter"
+      }
+    },
+    {
+      "name": "Live guest, LayerFS and OPFS metrics",
+      "verdict": "PASS",
+      "ms": 2204,
+      "details": {
+        "cpu": "0.0% · 2 active / 2 configured",
+        "memory": "30.5 MiB / 986.0 MiB",
+        "allocated": "1024 MiB allocated / 1024 MiB configured",
+        "layerfs": "29.6 MiB / 512.0 MiB cap",
+        "network": "Debian package mirror and guest loopback",
+        "processes": "1 · 1 mounted Workspaces",
+        "disk": "Saved in OPFS · 7.6 MiB",
+        "opfs": "402 KiB in 5 files"
+      }
+    },
+    {
+      "name": "Keyboard move, resize, snap, restore, and inter-window focus",
+      "verdict": "PASS",
+      "ms": 19,
+      "details": {
+        "initial": {
+          "x": 268,
+          "y": 153,
+          "w": 660,
+          "h": 561
+        },
+        "moved": {
+          "x": 286,
+          "y": 153,
+          "w": 660,
+          "h": 561
+        },
+        "resized": {
+          "x": 286,
+          "y": 153,
+          "w": 678,
+          "h": 561
+        },
+        "snapped": {
+          "x": 0,
+          "y": 50,
+          "w": 710,
+          "h": 822
+        },
+        "restored": {
+          "x": 286,
+          "y": 153,
+          "w": 678,
+          "h": 561
+        }
+      }
+    },
+    {
+      "name": "Show Desktop and restore through keyboard taskbar controls",
+      "verdict": "PASS",
+      "ms": 13,
+      "details": {
+        "restoredActive": "System"
+      }
+    },
+    {
+      "name": "Native Chrome save picker from System Export Guest Data",
+      "verdict": "BLOCKED",
+      "ms": 69,
+      "details": {
+        "nativeAvailable": true,
+        "status": "rejected",
+        "name": "layerfs-guest-data.tar.gz",
+        "error": "AbortError",
+        "message": "Failed to execute 'showSaveFilePicker' on 'Window': The user aborted a request.",
+        "blocked": "Headless Chrome aborted the genuine OS save picker before it returned a handle."
+      }
+    },
+    {
+      "name": "Native Chrome save picker from System Export Guest Disk",
+      "verdict": "BLOCKED",
+      "ms": 69,
+      "details": {
+        "nativeAvailable": true,
+        "status": "rejected",
+        "name": "layerfs-guest-data.kwsparse",
+        "error": "AbortError",
+        "message": "Failed to execute 'showSaveFilePicker' on 'Window': The user aborted a request.",
+        "blocked": "Headless Chrome aborted the genuine OS save picker before it returned a handle."
+      }
+    }
+  ],
+  "browserErrors": [],
+  "finishedAt": "2026-12-05T11:43:17.047Z"
+}

@@ -1,0 +1,62 @@
+{
+  "scope": "hardware",
+  "url": "http://127.0.0.1:47672/",
+  "startedAt": "2026-12-05T11:44:57.847Z",
+  "checks": [
+    {
+      "name": "Fresh Chrome navigation reaches a real mounted Bash prompt",
+      "status": "PASS",
+      "elapsedMs": 177,
+      "result": {
+        "promptMs": 1711,
+        "inputRoundTripMs": 47,
+        "renderers": [
+          {
+            "pid": 33650,
+            "rssKiB": 62288
+          },
+          {
+            "pid": 33635,
+            "rssKiB": 1119344
+          },
+          {
+            "pid": 33626,
+            "rssKiB": 114800
+          }
+        ],
+        "load": "19:45  up 11 days, 18:17, 1 user, load averages: 7.08 6.91 6.36"
+      }
+    }
+  ],
+  "errors": [],
+  "photos": [
+    "boot.png",
+    "terminal.png"
+  ],
+  "status": "PASS",
+  "chrome": "158.0.8127.108",
+  "hardware": {
+    "secureContext": true,
+    "serial": {
+      "api": true,
+      "previouslyGrantedPorts": 0
+    },
+    "usb": {
+      "api": true,
+      "previouslyGrantedDevices": 0
+    },
+    "bluetooth": {
+      "api": true,
+      "availability": true
+    },
+    "camera": {
+      "api": true,
+      "permission": "prompt"
+    },
+    "microphone": {
+      "api": true,
+      "permission": "prompt"
+    }
+  },
+  "finishedAt": "2026-12-05T11:45:00.796Z"
+}

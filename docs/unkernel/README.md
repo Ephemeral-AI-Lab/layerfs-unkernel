@@ -107,6 +107,26 @@ network request for each FUSE operation. The M3+4 measurements use the
 local Store.
 [Stage 1 plan](../../experiments/unkernel-895/STAGE1-PLAN.md)
 
+## LayerFS Desktop
+
+The desktop experiment puts Terminal, Pi, Browser, Files, and System in
+one Chrome tab. Terminal and Pi run Linux processes in the same unkernel
+guest. Each starts at a LayerFS Workspace mount. A person and Pi can use
+separate Workspaces from one Branch and review Pi's changes before an
+explicit Commit. Files reads and writes through the guest mounts. Browser
+can preview an HTTP server in the guest or display guest Firefox through
+wland.
+
+The M5 LayerFS reactor serves FUSE requests in the browser. OPFS holds
+local Workspace drafts and cached committed data. The native gateway in
+Lima connects to the local Docker PostgreSQL Store. The desktop keeps its
+guest disk and layout state separate from Workspace drafts. The Chrome
+qualification covers draft recovery, guest HTTP preview, and Pi's real
+tool execution with a deterministic model fixture. Hosted Pi credentials
+and restoration of a live FUSE connection across tabs remain open.
+[Desktop setup](../../experiments/unkernel-895/desktop/README.md) ·
+[Chrome qualification](../../experiments/unkernel-895/desktop/evidence/QUALIFICATION.md)
+
 ## Repository and lab sources
 
 The repository's initial commit, `7d67d2ee7`, imports the LayerFS tree at

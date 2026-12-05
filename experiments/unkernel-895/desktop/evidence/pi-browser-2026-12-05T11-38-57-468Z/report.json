@@ -1,0 +1,127 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "workspace": "pi-acceptance-mxacakhp",
+  "interface": "RPC desktop panel",
+  "browser": "Chrome/158.0.8127.108",
+  "verdict": "PASS",
+  "checks": [
+    {
+      "name": "Fresh Chrome boots to interactive Bash",
+      "status": "PASS",
+      "ms": 1735
+    },
+    {
+      "name": "The launcher starts real Pi on its own LayerFS Workspace",
+      "status": "PASS",
+      "ms": 25758,
+      "details": {
+        "defaultWorkspace": "terminal-main-pi",
+        "selectedWorkspace": "pi-acceptance-mxacakhp"
+      }
+    },
+    {
+      "name": "Pi Workspace is real FUSE and can open in a second shell",
+      "status": "PASS",
+      "ms": 536,
+      "details": {
+        "filesystem": "FUSE",
+        "node": "linux arm64 v22.22.3"
+      }
+    },
+    {
+      "name": "Preview serves the original fixture from the Pi Workspace",
+      "status": "PASS",
+      "ms": 235,
+      "details": {
+        "value": "LayerFS fixture: waiting",
+        "origin": "http://localhost:47672"
+      }
+    },
+    {
+      "name": "The Pi desktop interrupt cancels a live guest Bash tool",
+      "status": "PASS",
+      "ms": 904,
+      "details": {
+        "returnToPromptMs": 168
+      }
+    },
+    {
+      "name": "The offline model triggers actual Pi edit and Bash tools",
+      "status": "PASS",
+      "ms": 412
+    },
+    {
+      "name": "Pi fits the narrow Chrome viewport",
+      "status": "PASS",
+      "ms": 338,
+      "details": {
+        "width": 390,
+        "left": 0,
+        "right": 390,
+        "bottom": 732
+      }
+    },
+    {
+      "name": "The independent Bash PTY sees and tests Pi's exact edits",
+      "status": "PASS",
+      "ms": 58
+    },
+    {
+      "name": "The running guest server reloads Pi’s actual edit in Preview",
+      "status": "PASS",
+      "ms": 209,
+      "details": {
+        "value": "LayerFS fixture: Pi passed",
+        "origin": "http://localhost:47672"
+      }
+    },
+    {
+      "name": "Pi can stop while its Workspace is still open in Bash",
+      "status": "PASS",
+      "ms": 118
+    }
+  ],
+  "chromeErrors": [],
+  "nativeInput": [
+    {
+      "before": {
+        "pageFocused": true,
+        "active": "desktop-pi-prompt",
+        "characters": 0
+      },
+      "after": {
+        "pageFocused": true,
+        "active": "desktop-pi-prompt",
+        "characters": 52
+      },
+      "expectedCharacters": 52
+    },
+    {
+      "before": {
+        "pageFocused": true,
+        "active": "desktop-pi-prompt",
+        "characters": 0
+      },
+      "after": {
+        "pageFocused": true,
+        "active": "desktop-pi-prompt",
+        "characters": 20
+      },
+      "expectedCharacters": 20
+    },
+    {
+      "before": {
+        "pageFocused": true,
+        "active": "desktop-pi-prompt",
+        "characters": 0
+      },
+      "after": {
+        "pageFocused": true,
+        "active": "desktop-pi-prompt",
+        "characters": 52
+      },
+      "expectedCharacters": 52
+    }
+  ],
+  "piStartupMs": 25647
+}

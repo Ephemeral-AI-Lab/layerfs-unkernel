@@ -1,0 +1,250 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "started": "2026-12-05T11:45:11.599Z",
+  "checks": [
+    {
+      "name": "boot and initial Bash activity without graphical assets",
+      "result": "PASS",
+      "elapsedMs": 363,
+      "detail": {
+        "terminalResponse": {
+          "samplesMs": [
+            86,
+            84,
+            84
+          ],
+          "medianMs": 84
+        },
+        "hostLoad1m": 7.94921875,
+        "renderers": [
+          {
+            "pid": 35030,
+            "rssKiB": 66832
+          },
+          {
+            "pid": 35025,
+            "rssKiB": 66688
+          },
+          {
+            "pid": 35017,
+            "rssKiB": 732032
+          },
+          {
+            "pid": 35146,
+            "rssKiB": 63360
+          },
+          {
+            "pid": 35028,
+            "rssKiB": 64080
+          },
+          {
+            "pid": 35015,
+            "rssKiB": 84544
+          }
+        ],
+        "rendererRssKiB": 1077536,
+        "guestMeasured": "30.4 MiB / 986.0 MiB",
+        "configured": "1024 MiB allocated / 1024 MiB configured",
+        "layerfsLinear": "29.6 MiB / 512.0 MiB cap",
+        "cpu": "Sampling… · 2 active / 2 configured"
+      }
+    },
+    {
+      "name": "editor launches from Browser and presents real guest Wayland pixels",
+      "result": "PASS",
+      "elapsedMs": 92904,
+      "detail": {
+        "launchMs": 92614,
+        "status": "Mousepad is running in Wayland.",
+        "desktop": "editor-desktop.png"
+      }
+    },
+    {
+      "name": "Terminal input and metrics with guest app running",
+      "result": "PASS",
+      "elapsedMs": 353,
+      "detail": {
+        "terminalResponse": {
+          "samplesMs": [
+            84,
+            84,
+            84
+          ],
+          "medianMs": 84
+        },
+        "appProcess": "mousepad",
+        "hostLoad1m": 8.716796875,
+        "renderers": [
+          {
+            "pid": 35017,
+            "rssKiB": 1466160
+          },
+          {
+            "pid": 35146,
+            "rssKiB": 63840
+          },
+          {
+            "pid": 35015,
+            "rssKiB": 96576
+          }
+        ],
+        "rendererRssKiB": 1626576,
+        "guestMeasured": "71.6 MiB / 986.0 MiB",
+        "configured": "1024 MiB allocated / 1024 MiB configured",
+        "layerfsLinear": "29.6 MiB / 512.0 MiB cap",
+        "cpu": "57.0% · 2 active / 2 configured"
+      }
+    },
+    {
+      "name": "guest app remains visible at a narrow viewport",
+      "result": "PASS",
+      "elapsedMs": 64,
+      "detail": "editor-narrow.png"
+    },
+    {
+      "name": "guest app closes and terminal returns focus",
+      "result": "PASS",
+      "elapsedMs": 173,
+      "detail": {
+        "terminalMs": 84
+      }
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:47672/",
+    "http://127.0.0.1:47672/vendor/xterm/xterm.css",
+    "http://127.0.0.1:47672/app.css",
+    "http://127.0.0.1:47672/desktop.css",
+    "http://127.0.0.1:47672/pi.css",
+    "http://127.0.0.1:47672/files.css",
+    "http://127.0.0.1:47672/browser.css",
+    "http://127.0.0.1:47672/system.css",
+    "http://127.0.0.1:47672/app.mjs",
+    "http://127.0.0.1:47672/vendor/xterm/xterm.mjs",
+    "http://127.0.0.1:47672/vendor/xterm/addon-fit.mjs",
+    "http://127.0.0.1:47672/guest-client.mjs",
+    "http://127.0.0.1:47672/desktop-shell.mjs",
+    "http://127.0.0.1:47672/extra-pty.mjs",
+    "http://127.0.0.1:47672/guest-worker.mjs",
+    "http://127.0.0.1:47672/terminal-config.json",
+    "http://127.0.0.1:47672/favicon.ico",
+    "http://127.0.0.1:47672/system-app.mjs",
+    "http://127.0.0.1:47672/browser-app.mjs",
+    "http://127.0.0.1:47672/guest-browser/graphics-app.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/client.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/engine.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/view.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/input.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/wm.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/clipboard.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/dnd.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/link-ws.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/present.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/remote-core.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/link-stream.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/wland.wasm"
+  ],
+  "errors": [],
+  "failedResponses": [],
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "bootToPromptMs": 2894,
+  "graphicsProgress": [
+    "Starting Mousepad…",
+    "Installing mousepad in Linux…",
+    "Get:1 http://deb.debian.org/debian trixie InRelease [140 kB]",
+    "Get:2 http://deb.debian.org/debian trixie-updates InRelease [47.3 kB]",
+    "Get:3 http://deb.debian.org/debian-security trixie-security InRelease [43.4 kB]",
+    "Get:4 http://deb.debian.org/debian trixie/main arm64 Packages [9615 kB]",
+    "Get:5 http://deb.debian.org/debian-security trixie-security/main arm64 Packages [317 kB]",
+    "Fetched 10.2 MB in 10s (1041 kB/s)",
+    "Reading package lists...",
+    "Building dependency tree...",
+    "The following additional packages will be installed:",
+    "The following NEW packages will be installed:",
+    "Get:10 http://deb.debian.org/debian trixie/main arm64 libwebp7 arm64 1.5.0-0.1 [271 kB]",
+    "Get:23 http://deb.debian.org/debian trixie/main arm64 libtext-iconv-perl arm64 1.7-8+b4 [14.2 kB]",
+    "Get:24 http://deb.debian.org/debian trixie/main arm64 emacsen-common all 3.0.8 [13.6 kB]",
+    "Get:25 http://deb.debian.org/debian trixie/main arm64 dictionaries-common all 1.30.10 [174 kB]",
+    "Get:27 http://deb.debian.org/debian trixie/main arm64 hunspell-en-us all 1:2020.12.07-4 [558 kB]",
+    "Get:28 http://deb.debian.org/debian trixie/main arm64 libaspell15 arm64 0.60.8.1-4 [308 kB]",
+    "Get:46 http://deb.debian.org/debian trixie/main arm64 libhunspell-1.7-0 arm64 1.7.2+really1.7.2-10+b4 [204 kB]",
+    "Get:47 http://deb.debian.org/debian trixie/main arm64 libenchant-2-2 arm64 2.8.2+dfsg1-3 [53.9 kB]",
+    "Get:51 http://deb.debian.org/debian trixie/main arm64 libgspell-1-common all 1.14.0-2 [36.5 kB]",
+    "Get:71 http://deb.debian.org/debian trixie/main arm64 libicu76 arm64 76.1-4 [9524 kB]",
+    "Get:72 http://deb.debian.org/debian trixie/main arm64 libgspell-1-3 arm64 1.14.0-2+b1 [49.6 kB]",
+    "Get:73 http://deb.debian.org/debian trixie/main arm64 libgtksourceview-4-common all 4.8.4-6 [533 kB]",
+    "Get:74 http://deb.debian.org/debian trixie/main arm64 libgtksourceview-4-0 arm64 4.8.4-6 [202 kB]",
+    "Get:75 http://deb.debian.org/debian trixie/main arm64 x11-common all 1:7.7+24+deb13u1 [217 kB]",
+    "Get:76 http://deb.debian.org/debian trixie/main arm64 libice6 arm64 2:1.1.1-1 [62.1 kB]",
+    "Get:77 http://deb.debian.org/debian trixie/main arm64 libmousepad0 arm64 0.6.3-1 [121 kB]",
+    "Get:78 http://deb.debian.org/debian trixie/main arm64 libsm6 arm64 2:1.2.6-1 [36.4 kB]",
+    "Get:80 http://deb.debian.org/debian trixie/main arm64 libstartup-notification0 arm64 0.12-8 [20.6 kB]",
+    "Get:81 http://deb.debian.org/debian trixie/main arm64 libxfce4ui-common all 4.20.1-1 [229 kB]",
+    "Get:82 http://deb.debian.org/debian trixie/main arm64 libxfce4util-common all 4.20.1-1 [63.6 kB]",
+    "Get:83 http://deb.debian.org/debian trixie/main arm64 libxfce4util7 arm64 4.20.1-1 [37.8 kB]",
+    "Get:84 http://deb.debian.org/debian trixie/main arm64 xfconf arm64 4.20.0-1 [126 kB]",
+    "Get:85 http://deb.debian.org/debian trixie/main arm64 libxfconf-0-3 arm64 4.20.0-1 [44.3 kB]",
+    "Get:86 http://deb.debian.org/debian trixie/main arm64 libxfce4ui-2-0 arm64 4.20.1-1 [75.4 kB]",
+    "Get:87 http://deb.debian.org/debian trixie/main arm64 mousepad arm64 0.6.3-1 [315 kB]",
+    "Preconfiguring packages ...",
+    "Fetched 31.9 MB in 21s (1522 kB/s)",
+    "Selecting previously unselected package libglib2.0-0t64:arm64.",
+    "Selecting previously unselected package libxml2:arm64.",
+    "Selecting previously unselected package shared-mime-info.",
+    "Selecting previously unselected package libjpeg62-turbo:arm64.",
+    "Selecting previously unselected package liblerc4:arm64.",
+    "Selecting previously unselected package libtiff6:arm64.",
+    "Selecting previously unselected package gtk-update-icon-cache.",
+    "Selecting previously unselected package adwaita-icon-theme.",
+    "Selecting previously unselected package at-spi2-common.",
+    "Selecting previously unselected package libx11-6:arm64.",
+    "Selecting previously unselected package dbus-x11.",
+    "Selecting previously unselected package dconf-gsettings-backend:arm64.",
+    "Selecting previously unselected package dictionaries-common.",
+    "Selecting previously unselected package hunspell-en-us.",
+    "Selecting previously unselected package libaspell15:arm64.",
+    "Selecting previously unselected package libxext6:arm64.",
+    "Selecting previously unselected package libatk-bridge2.0-0t64:arm64.",
+    "Selecting previously unselected package libavahi-client3:arm64.",
+    "Selecting previously unselected package libcairo2:arm64.",
+    "Selecting previously unselected package libcloudproviders0:arm64.",
+    "Selecting previously unselected package libcups2t64:arm64.",
+    "Selecting previously unselected package libenchant-2-2:arm64.",
+    "Selecting previously unselected package libfribidi0:arm64.",
+    "Selecting previously unselected package libharfbuzz0b:arm64.",
+    "Selecting previously unselected package libthai0:arm64.",
+    "Selecting previously unselected package libpangocairo-1.0-0:arm64.",
+    "Selecting previously unselected package libxcomposite1:arm64.",
+    "Selecting previously unselected package libxinerama1:arm64.",
+    "Selecting previously unselected package libxkbcommon0:arm64.",
+    "Selecting previously unselected package libgtk-3-0t64:arm64.",
+    "Selecting previously unselected package libicu76:arm64.",
+    "Selecting previously unselected package libgspell-1-3:arm64.",
+    "Selecting previously unselected package libgtksourceview-4-0:arm64.",
+    "Selecting previously unselected package libmousepad0:arm64.",
+    "Selecting previously unselected package libstartup-notification0:arm64.",
+    "Selecting previously unselected package libxfce4util7:arm64.",
+    "Selecting previously unselected package libxfce4ui-2-0:arm64.",
+    "Setting up libtext-iconv-perl:arm64 (1.7-8+b4) ...",
+    "Regenerating fonts cache... done.",
+    "Setting up X socket directories... /tmp/.X11-unix /tmp/.ICE-unix.",
+    "Setting up libx11-data (2:1.8.12-1) ...",
+    "Setting up libavahi-common3:arm64 (0.8-16) ...",
+    "Setting up libxinerama1:arm64 (2:1.1.4-3+b4) ...",
+    "Setting up libgdk-pixbuf-2.0-0:arm64 (2.42.12+dfsg-4+deb13u1) ...",
+    "Setting up libcups2t64:arm64 (2.4.10-3+deb13u2) ...",
+    "Processing triggers for dictionaries-common (1.30.10) ...",
+    "Opening mousepad in Wayland…",
+    "(mousepad:1556): dbind-WARNING **: 11:46:44.304: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files",
+    "dbus-daemon[1555]: [session uid=0 pid=1555 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=0 pid=1556 comm=\"mousepad --disable-server\")",
+    "Mousepad is running in Wayland."
+  ],
+  "ok": true,
+  "ended": "2026-12-05T11:46:48.944Z"
+}

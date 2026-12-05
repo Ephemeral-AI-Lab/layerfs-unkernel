@@ -1,0 +1,278 @@
+{
+  "chrome": "158.0.8127.108",
+  "url": "https://unkernel.dev/?data=0",
+  "requests": [
+    {
+      "status": 200,
+      "url": "https://unkernel.dev/assets/wasm-inline-DmWnZdLT.js"
+    },
+    {
+      "status": 200,
+      "url": "https://mirror.unkernel.dev/github/pithings/unkernel/releases/download/v0.3.0-261202-b033dc7/unkernel-smp.wasm.gz"
+    },
+    {
+      "status": 206,
+      "url": "https://mirror.unkernel.dev/github/pithings/unkernel/releases/download/v0.3.0-261202-b033dc7/debian.erofs"
+    },
+    {
+      "status": 206,
+      "url": "https://mirror.unkernel.dev/github/pithings/unkernel/releases/download/v0.3.0-261202-b033dc7/debian.erofs"
+    }
+  ],
+  "errors": [
+    "page.waitForFunction: Timeout 26000ms exceeded."
+  ],
+  "visible": [
+    "Console — Terminal",
+    "New Tab",
+    "unkernel · Linux on WebAssembly",
+    "[  OK  ] Checked browser features (9 ms)",
+    "[  OK  ] Downloaded unkernel-smp.wasm, 4.0 MiB (973 ms)",
+    "[  OK  ] Compiled the kernel (8 ms)",
+    "[  OK  ] Found the base initramfs (1.5 MiB)",
+    "[  OK  ] Allocated 2048 MiB of memory (184 ms)",
+    "[  OK  ] Attached the Debian image (74.2 MiB, streamed)",
+    "[  OK  ] Started Linux (372 ms)",
+    "[  OK  ] Started Debian (257 ms)",
+    "▀▄▀▀",
+    "▄▀▀▀▀▀▀▄   Booted in 4.29 s on 4 CPUs",
+    "█▀▀██▀▀█   Source  github.com/pithings/unkernel",
+    "▀▀▀▀▀▀▀▀   Apps    press ⌘ K",
+    "Welcome to Debian GNU/Linux 13 (trixie) on unkernel (aarch64)",
+    "~ ⇒",
+    "Go Wild",
+    "Running",
+    "7:36 PM",
+    "12/5/2026"
+  ],
+  "controls": [
+    {
+      "name": "Show resources",
+      "title": "Show resources"
+    },
+    {
+      "name": "Console: window menu",
+      "title": ""
+    },
+    {
+      "name": "Minimize",
+      "title": "Minimize"
+    },
+    {
+      "name": "Maximize",
+      "title": "Maximize"
+    },
+    {
+      "name": "New terminal tab (⌘J n); right click or hold: new window (⌘J N)",
+      "title": "New terminal tab (⌘J n); right click or hold: new window (⌘J N)"
+    },
+    {
+      "name": null,
+      "title": "The console, terminal 0 (⌘J 0)"
+    },
+    {
+      "name": null,
+      "title": "Ctrl-C"
+    },
+    {
+      "name": null,
+      "title": "⌘J: the page's shortcuts"
+    },
+    {
+      "name": "Left",
+      "title": ""
+    },
+    {
+      "name": "Up",
+      "title": ""
+    },
+    {
+      "name": "Down",
+      "title": ""
+    },
+    {
+      "name": "Right",
+      "title": ""
+    },
+    {
+      "name": "Application Launcher",
+      "title": ""
+    },
+    {
+      "name": "Terminal",
+      "title": ""
+    },
+    {
+      "name": "Settings, Machine, distro, storage, network, display and sound, serial ports, Bluetooth, session, keyboard",
+      "title": ""
+    },
+    {
+      "name": "Docs, unkernel's documentation: the SDK, the guest, the page",
+      "title": ""
+    },
+    {
+      "name": "Transfers",
+      "title": "Transfers"
+    },
+    {
+      "name": "CPU <1% · load 0.00 · 4 CPUs",
+      "title": "CPU <1% · load 0.00 · 4 CPUs"
+    },
+    {
+      "name": "Memory 43 of 1974 MiB in use (2%)",
+      "title": "Memory 43 of 1974 MiB in use (2%)"
+    },
+    {
+      "name": "Network ↓ 0 B/s · ↑ 0 B/s",
+      "title": "Network ↓ 0 B/s · ↑ 0 B/s"
+    },
+    {
+      "name": "Sound: idle",
+      "title": "Sound: idle"
+    },
+    {
+      "name": "Show hidden icons",
+      "title": ""
+    },
+    {
+      "name": "Control Center: Running",
+      "title": ""
+    },
+    {
+      "name": "7:36 PM, Saturday, December 5, 2026",
+      "title": ""
+    },
+    {
+      "name": "Peek at Desktop",
+      "title": ""
+    },
+    {
+      "name": "Settings sections",
+      "title": "Settings sections"
+    },
+    {
+      "name": null,
+      "title": "Download /data as a .kwsparse.gz file"
+    },
+    {
+      "name": null,
+      "title": "Replace /data with an exported file"
+    },
+    {
+      "name": null,
+      "title": "Start /data again from an empty file system"
+    },
+    {
+      "name": null,
+      "title": "Reboot with the plain image as the root (kw.root=initramfs), to repair an overlay root"
+    },
+    {
+      "name": null,
+      "title": "Pick a serial device for the guest"
+    },
+    {
+      "name": null,
+      "title": "Pick a Bluetooth device for the guest"
+    },
+    {
+      "name": null,
+      "title": "bluetoothctl in a terminal (the Bluetooth app; it installs BlueZ the first time)"
+    },
+    {
+      "name": null,
+      "title": "Pick a USB device for the guest"
+    },
+    {
+      "name": "Random photo, a new one each load",
+      "title": "Random photo, a new one each load"
+    },
+    {
+      "name": "Default",
+      "title": "Default"
+    },
+    {
+      "name": "Graphite",
+      "title": "Graphite"
+    },
+    {
+      "name": "Midnight",
+      "title": "Midnight"
+    },
+    {
+      "name": "Aurora",
+      "title": "Aurora"
+    },
+    {
+      "name": "Dusk",
+      "title": "Dusk"
+    },
+    {
+      "name": "Ember",
+      "title": "Ember"
+    },
+    {
+      "name": "Forest",
+      "title": "Forest"
+    },
+    {
+      "name": "Black",
+      "title": "Black"
+    },
+    {
+      "name": null,
+      "title": "Keep this photo as the wallpaper"
+    },
+    {
+      "name": null,
+      "title": "Save the running system in this browser and stop it; Resume, or the next load, resumes it"
+    },
+    {
+      "name": "System sections",
+      "title": "System sections"
+    }
+  ],
+  "launcher": [
+    "Console — Terminal",
+    "New Tab",
+    "unkernel · Linux on WebAssembly",
+    "[  OK  ] Checked browser features (9 ms)",
+    "[  OK  ] Downloaded unkernel-smp.wasm, 4.0 MiB (973 ms)",
+    "[  OK  ] Compiled the kernel (8 ms)",
+    "[  OK  ] Found the base initramfs (1.5 MiB)",
+    "[  OK  ] Allocated 2048 MiB of memory (184 ms)",
+    "[  OK  ] Attached the Debian image (74.2 MiB, streamed)",
+    "[  OK  ] Started Linux (372 ms)",
+    "[  OK  ] Started Debian (257 ms)",
+    "▀▄▀▀",
+    "▄▀▀▀▀▀▀▄   Booted in 4.29 s on 4 CPUs",
+    "█▀▀██▀▀█   Source  github.com/pithings/unkernel",
+    "▀▀▀▀▀▀▀▀   Apps    press ⌘ K",
+    "Welcome to Debian GNU/Linux 13 (trixie) on unkernel (aarch64)",
+    "~ ⇒",
+    "Go Wild",
+    "Running",
+    "7:36 PM",
+    "12/5/2026",
+    "unkernel",
+    "Favorites",
+    "All Applications",
+    "System",
+    "AI",
+    "Tools",
+    "Runtimes",
+    "Servers",
+    "Linux",
+    "Browsers",
+    "Desktop",
+    "Games",
+    "Media",
+    "Graphics",
+    "Terminal",
+    "Settings",
+    "Docs",
+    "Applications",
+    "Places",
+    "Sleep",
+    "Restart"
+  ]
+}

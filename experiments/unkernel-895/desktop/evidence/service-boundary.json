@@ -1,0 +1,25 @@
+{
+  "observedAt": "2026-12-05T11:59:58.925491+00:00",
+  "statuses": {
+    "originalTerminal": {
+      "url": "http://127.0.0.1:47670/",
+      "http": 200
+    },
+    "desktop": {
+      "url": "http://127.0.0.1:47672/",
+      "http": 200
+    },
+    "previewBridge": {
+      "url": "http://localhost:47672/guest-browser/preview/bridge.html",
+      "http": 200
+    },
+    "previewBridgeFromDesktopOrigin": {
+      "url": "http://127.0.0.1:47672/guest-browser/preview/bridge.html",
+      "http": 404
+    },
+    "storeConfigFromPreviewOrigin": {
+      "url": "http://localhost:47672/terminal-config.json",
+      "http": 404
+    }
+  }
+}

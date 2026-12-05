@@ -1,0 +1,80 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "mode": "opfs",
+  "verdict": "PASS",
+  "browser": "Chrome/158.0.8127.108",
+  "startedAt": "2026-12-05T11:43:34.269Z",
+  "checks": [
+    {
+      "name": "Create an isolated fixture on the guest ext4 data filesystem",
+      "verdict": "PASS",
+      "ms": 72,
+      "details": {
+        "backing": "normal guest ext4 /data mounted from the browser's pinned SDK OPFS disk",
+        "fixture": "/data/desktop-export-mxacgi2k/proof.txt"
+      }
+    },
+    {
+      "name": "System UI streams the real guest tar through a native OPFS file and its bytes match",
+      "verdict": "PASS",
+      "ms": 594,
+      "details": {
+        "picker": {
+          "status": "opfs-handle",
+          "name": "layerfs-guest-data.tar.gz"
+        },
+        "bytes": 300744,
+        "header": [
+          31,
+          139,
+          8,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "status": "Guest export saved.",
+        "sha256": "42e0cda981bfb9482e593bb29776a3d192f76c10cd0cfc0da49cb13c15bbffd4",
+        "recoveredEntry": "./desktop-export-mxacgi2k/proof.txt",
+        "recoveredText": "LayerFS System export fixture mxacgi2k"
+      }
+    },
+    {
+      "name": "System exports a valid kwsparse disk that boots and recovers exact ext4 file bytes",
+      "verdict": "PASS",
+      "ms": 629,
+      "details": {
+        "picker": {
+          "status": "opfs-handle",
+          "name": "layerfs-guest-data.kwsparse"
+        },
+        "bytes": 3357096,
+        "header": [
+          75,
+          87,
+          83,
+          80,
+          65,
+          82,
+          83,
+          49
+        ],
+        "status": "Guest export saved.",
+        "sha256": "00ffabb091dad4d2bcf901fcc135d9220ca9564049a4d898080b4d5241b8b7c7",
+        "logicalBytes": 4294967296,
+        "blockBytes": 4096,
+        "storedBlocks": 818,
+        "recoveredText": "LayerFS System export fixture mxacgi2k"
+      }
+    },
+    {
+      "name": "Terminal retains the real Workspace after export",
+      "verdict": "PASS",
+      "ms": 76,
+      "details": "PROJECT\nterminal-demo\nBRANCH\nwork\nWORKSPACE\nterminal-main"
+    }
+  ],
+  "browserErrors": [],
+  "finishedAt": "2026-12-05T11:43:37.743Z"
+}

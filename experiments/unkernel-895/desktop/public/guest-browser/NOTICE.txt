@@ -1,0 +1,16 @@
+LayerFS guest Browser acknowledgements
+
+Unkernel browser SDK and guest tooling
+Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
+Pinned upstream source: https://github.com/pithings/unkernel/tree/b033dc7
+The JavaScript SDK is MIT-licensed. The Linux kernel is GPL-2.0-only.
+SDK license and third-party notices:
+https://github.com/pithings/unkernel/blob/b033dc7/LICENSE-MIT
+https://github.com/pithings/unkernel/blob/b033dc7/THIRD-PARTY.md
+
+Wland Wayland compositor and relay
+Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
+The browser client is used unmodified from wland 0.1.0-261125-0023837,
+matching the relay included in the pinned unkernel Debian image.
+Upstream: https://github.com/pithings/wland/tree/0023837
+Licensing: MPL-2.0 AND MIT. See wland-LICENSE.txt.

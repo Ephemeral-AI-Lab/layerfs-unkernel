@@ -1,0 +1,155 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "browser": "Chrome/158.0.8127.108",
+  "scope": "acceptance",
+  "publishFixture": {
+    "project": "terminal-notes",
+    "branch": "desktop-qualification"
+  },
+  "startedAt": "2026-12-05T12:00:28.303Z",
+  "checks": [
+    {
+      "name": "Chrome boots a real Linux Workspace terminal",
+      "ok": true,
+      "wallMs": 1916,
+      "details": {
+        "initialWorkspaceTab": "terminal-main",
+        "kernel": "Linux",
+        "workingDirectoryFilesystem": "FUSE"
+      }
+    },
+    {
+      "name": "streaming displays a live command and elapsed time",
+      "ok": true,
+      "wallMs": 2063,
+      "details": {
+        "streaming": {
+          "result": "Running",
+          "displayDuration": "0.01 s",
+          "durationMs": null,
+          "exitCode": null
+        },
+        "elapsedUpdate": {
+          "result": "Running",
+          "displayDuration": "0.31 s",
+          "durationMs": null,
+          "exitCode": null
+        },
+        "completed": {
+          "result": "Exit 0",
+          "displayDuration": "2.01 s",
+          "durationMs": "2013.2050000429153",
+          "exitCode": "0"
+        },
+        "elapsedMs": 2013.2050000429153,
+        "screenshot": "<lab>/unkernel-desktop/evidence/terminal-browser-2026-12-05T12-00-28-301Z/desktop-streaming.png"
+      }
+    },
+    {
+      "name": "Bash line editing and exit codes use real PTY input",
+      "ok": true,
+      "wallMs": 145,
+      "details": {
+        "result": "Exit 7",
+        "displayDuration": "0.00 s",
+        "durationMs": "4.399999976158142",
+        "exitCode": "7"
+      }
+    },
+    {
+      "name": "Ctrl+C interrupts a foreground Linux process",
+      "ok": true,
+      "wallMs": 212,
+      "details": {
+        "result": "Exit 130",
+        "displayDuration": "0.07 s",
+        "durationMs": "67.5",
+        "exitCode": "130"
+      }
+    },
+    {
+      "name": "alternate terminal screen restores the shell buffer",
+      "ok": true,
+      "wallMs": 2048,
+      "details": {
+        "result": "Exit 0",
+        "displayDuration": "2.02 s",
+        "durationMs": "2015.1000000238419",
+        "exitCode": "0"
+      }
+    },
+    {
+      "name": "separate Workspaces isolate drafts and terminal tabs keep their buffers",
+      "ok": true,
+      "wallMs": 513,
+      "details": {
+        "firstTab": "terminal-main",
+        "secondTab": "acceptance-mxad28i7"
+      }
+    },
+    {
+      "name": "a second Bash PTY can share a mounted Workspace",
+      "ok": true,
+      "wallMs": 372,
+      "details": {
+        "sharedWorkspace": "acceptance-mxad28i7",
+        "terminals": 3
+      }
+    },
+    {
+      "name": "Commit and Update share exact bytes while retaining a private draft",
+      "ok": true,
+      "wallMs": 1997,
+      "details": {
+        "seeded": "Commit · acceptance-mxad28i7-publish · Committed · 12d1fc2abf69",
+        "committed": "Commit · acceptance-mxad28i7-publish · Committed · 12f26e512482",
+        "updated": "Update · acceptance-mxad28i7-review · Updated · 12f26e512482",
+        "unmounted": "Unmounted · acceptance-mxad28i7-publish",
+        "selection": {
+          "project": "terminal-notes",
+          "branch": "desktop-qualification"
+        },
+        "publicFile": ".acceptance-mxad28i7-draft-published",
+        "localFile": ".acceptance-mxad28i7-draft-private",
+        "capture": "<lab>/unkernel-desktop/evidence/terminal-browser-2026-12-05T12-00-28-301Z/desktop-update.png"
+      }
+    },
+    {
+      "name": "command history can collapse for terminal-only mode",
+      "ok": true,
+      "wallMs": 129,
+      "details": "<lab>/unkernel-desktop/evidence/terminal-browser-2026-12-05T12-00-28-301Z/desktop-terminal.png"
+    },
+    {
+      "name": "narrow desktop preserves terminal and keyboard access",
+      "ok": true,
+      "wallMs": 392,
+      "details": {
+        "layout": {
+          "screen": 390,
+          "documentWidth": 390,
+          "terminalWidth": 368,
+          "terminalHeight": 369.140625,
+          "controlLeft": 9,
+          "controlRight": 145.03125
+        },
+        "screenshot": "<lab>/unkernel-desktop/evidence/terminal-browser-2026-12-05T12-00-28-301Z/narrow-terminal.png"
+      }
+    },
+    {
+      "name": "browser console stays free of errors",
+      "ok": true,
+      "wallMs": 1,
+      "details": {
+        "warnings": 0,
+        "failedRequests": [],
+        "failedResponses": []
+      }
+    }
+  ],
+  "console": [],
+  "failedRequests": [],
+  "failedResponses": [],
+  "ok": true,
+  "finishedAt": "2026-12-05T12:00:38.615Z"
+}

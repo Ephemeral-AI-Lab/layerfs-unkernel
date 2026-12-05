@@ -1,0 +1,97 @@
+{
+  "scope": "lifecycle",
+  "url": "http://127.0.0.1:47672/",
+  "startedAt": "2026-12-05T11:44:39.396Z",
+  "checks": [
+    {
+      "name": "Fresh Chrome navigation reaches a real mounted Bash prompt",
+      "status": "PASS",
+      "elapsedMs": 191,
+      "result": {
+        "promptMs": 1835,
+        "inputRoundTripMs": 63,
+        "renderers": [
+          {
+            "pid": 31515,
+            "rssKiB": 62240
+          },
+          {
+            "pid": 31503,
+            "rssKiB": 1117536
+          },
+          {
+            "pid": 31499,
+            "rssKiB": 114288
+          }
+        ],
+        "load": "19:44  up 11 days, 18:17, 1 user, load averages: 6.25 6.76 6.30"
+      }
+    },
+    {
+      "name": "System shows live kernel, LayerFS, storage, and network measurements",
+      "status": "PASS",
+      "elapsedMs": 217,
+      "result": {
+        "CPU activity": "Sampling… · 2 active / 2 configured",
+        "Linux memory in use": "31.1 MiB / 986.0 MiB",
+        "Guest allocation": "1024 MiB allocated / 1024 MiB configured",
+        "LayerFS linear memory": "29.6 MiB / 512.0 MiB cap",
+        "Workspace OPFS files": "402 KiB in 5 files",
+        "Browser origin storage": "5.2 MiB used · 10.01 GiB quota",
+        "Guest network": "Debian package mirror and guest loopback",
+        "Network traffic since boot": "RX 1 KiB · TX 1 KiB",
+        "Guest socket traffic since boot": "Host received 3 KiB · sent 716 KiB",
+        "PTY sessions": "1 · 1 mounted Workspaces",
+        "Guest disk overlay": "Saved in OPFS · 4.8 MiB"
+      }
+    },
+    {
+      "name": "Same profile retains layout, disk bytes, and Workspace drafts through a configured reboot",
+      "status": "PASS",
+      "elapsedMs": 1924,
+      "result": {
+        "layout": {
+          "x": 268,
+          "y": 153,
+          "width": 660,
+          "height": 561
+        },
+        "metrics": {
+          "CPU activity": "Sampling… · 1 active / 1 configured",
+          "Linux memory in use": "21.5 MiB / 745.1 MiB",
+          "Guest allocation": "768 MiB allocated / 768 MiB configured",
+          "LayerFS linear memory": "29.6 MiB / 512.0 MiB cap",
+          "Workspace OPFS files": "Measure to see usage",
+          "Browser origin storage": "8.0 MiB used · 10.01 GiB quota",
+          "Guest network": "Debian package mirror and guest loopback",
+          "Network traffic since boot": "RX 1 KiB · TX 1 KiB",
+          "Guest socket traffic since boot": "Host received 3 KiB · sent 716 KiB",
+          "PTY sessions": "1 · 1 mounted Workspaces",
+          "Guest disk overlay": "Saved in OPFS · 7.6 MiB"
+        }
+      }
+    },
+    {
+      "name": "Fresh Demo has an isolated Workspace and can power off",
+      "status": "PASS",
+      "elapsedMs": 4030
+    },
+    {
+      "name": "Reset erases saved guest disk bytes and retains the Workspace draft",
+      "status": "PASS",
+      "elapsedMs": 1485
+    }
+  ],
+  "errors": [],
+  "photos": [
+    "boot.png",
+    "terminal.png",
+    "system.png",
+    "power-off.png"
+  ],
+  "status": "PASS",
+  "chrome": "158.0.8127.108",
+  "diskBefore": "Saved in OPFS · 4.8 MiB",
+  "diskAfter": "root@unkernel:/workspaces/terminal-main-1308d3b7# findmnt -n -o SOURCE,FSTYPE,OPTIONS /data; ls -la /data; test -e .desktop-lifecycle && printf 'draft:%s\\n' present/dev/wdb ext4 rw,noatime,discard,commit=1total 32drwxr-xr-x 4 root root  4096 Dec  5 11:44 .drwxr-xr-x 1 root root  4096 Dec  5 11:44 ..-rw-r--r-- 1 root root    19 Dec  5 11:44 desktop-qualificationdrwxr-xr-x 3 root root  4096 Dec  5 11:44 distrosdrwx------ 2 root root 16384 Jan  1  2026 lost+founddraft:presentroot@unkernel:/workspaces/terminal-main-1308d3b7#  ",
+  "finishedAt": "2026-12-05T11:44:49.883Z"
+}

@@ -1,0 +1,104 @@
+{
+  "scope": "integration",
+  "url": "http://127.0.0.1:47672/",
+  "startedAt": "2026-12-05T11:44:38.927Z",
+  "checks": [
+    {
+      "name": "Fresh Chrome navigation reaches a real mounted Bash prompt",
+      "status": "PASS",
+      "elapsedMs": 180,
+      "result": {
+        "promptMs": 1861,
+        "inputRoundTripMs": 62,
+        "renderers": [
+          {
+            "pid": 31449,
+            "rssKiB": 62272
+          },
+          {
+            "pid": 31439,
+            "rssKiB": 1103664
+          },
+          {
+            "pid": 31438,
+            "rssKiB": 114288
+          }
+        ],
+        "load": "19:44  up 11 days, 18:17, 1 user, load averages: 6.25 6.76 6.30"
+      }
+    },
+    {
+      "name": "System shows live kernel, LayerFS, storage, and network measurements",
+      "status": "PASS",
+      "elapsedMs": 205,
+      "result": {
+        "CPU activity": "Sampling… · 2 active / 2 configured",
+        "Linux memory in use": "31.7 MiB / 986.0 MiB",
+        "Guest allocation": "1024 MiB allocated / 1024 MiB configured",
+        "LayerFS linear memory": "29.6 MiB / 512.0 MiB cap",
+        "Workspace OPFS files": "402 KiB in 5 files",
+        "Browser origin storage": "5.2 MiB used · 10.01 GiB quota",
+        "Guest network": "Debian package mirror and guest loopback",
+        "Network traffic since boot": "RX 1 KiB · TX 1 KiB",
+        "Guest socket traffic since boot": "Host received 3 KiB · sent 716 KiB",
+        "PTY sessions": "1 · 1 mounted Workspaces",
+        "Guest disk overlay": "Saved in OPFS · 4.8 MiB"
+      }
+    },
+    {
+      "name": "Two independent Bash PTYs see the same new LayerFS Workspace file",
+      "status": "PASS",
+      "elapsedMs": 722
+    },
+    {
+      "name": "Real guest Preview shows the original fixture before Pi edits",
+      "status": "PASS",
+      "elapsedMs": 257,
+      "result": {
+        "port": "55561"
+      }
+    },
+    {
+      "name": "Pi modifies the same mount and runs the fixture test in Linux",
+      "status": "PASS",
+      "elapsedMs": 30609,
+      "result": {
+        "roundTripMs": 45
+      }
+    },
+    {
+      "name": "Preview serves the actual edit while Pi and Terminal stay live",
+      "status": "PASS",
+      "elapsedMs": 383,
+      "result": {
+        "terminalMs": 44
+      }
+    },
+    {
+      "name": "Files transfers real bytes and publishes reviewed changes to the fixture Branch",
+      "status": "PASS",
+      "elapsedMs": 3233,
+      "result": {
+        "workspace": "desktop-integration-mxachybn",
+        "branch": "desktop-qualification",
+        "transferName": "desktop-integration-mxachybn.bin",
+        "bytes": 197761,
+        "sha256": "f38dcdbd66d6aae3e4ede351c621c9e1e2998ea958a60a4ed91f6811cb6e60e0",
+        "commitMessage": "Chrome integration fixture mxachybn"
+      }
+    }
+  ],
+  "errors": [],
+  "photos": [
+    "boot.png",
+    "terminal.png",
+    "system.png",
+    "pi.png",
+    "browser.png",
+    "files.png",
+    "changes.png"
+  ],
+  "status": "PASS",
+  "chrome": "158.0.8127.108",
+  "finishedAt": "2026-12-05T11:45:17.193Z"
+}

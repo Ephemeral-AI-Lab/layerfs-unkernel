@@ -1,0 +1,182 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "started": "2026-12-05T11:54:43.272Z",
+  "checks": [
+    {
+      "name": "boot and initial Bash activity without graphical assets",
+      "result": "PASS",
+      "elapsedMs": 365,
+      "detail": {
+        "terminalResponse": {
+          "samplesMs": [
+            86,
+            83,
+            83
+          ],
+          "medianMs": 83
+        },
+        "hostLoad1m": 8.0791015625,
+        "renderers": [
+          {
+            "pid": 300,
+            "rssKiB": 67984
+          },
+          {
+            "pid": 295,
+            "rssKiB": 63440
+          },
+          {
+            "pid": 741,
+            "rssKiB": 42736
+          },
+          {
+            "pid": 293,
+            "rssKiB": 53264
+          },
+          {
+            "pid": 733,
+            "rssKiB": 79872
+          },
+          {
+            "pid": 280,
+            "rssKiB": 1038624
+          },
+          {
+            "pid": 297,
+            "rssKiB": 63360
+          },
+          {
+            "pid": 278,
+            "rssKiB": 85216
+          }
+        ],
+        "rendererRssKiB": 1494496,
+        "guestMeasured": "30.8 MiB / 986.0 MiB",
+        "configured": "1024 MiB allocated / 1024 MiB configured",
+        "layerfsLinear": "29.6 MiB / 512.0 MiB cap",
+        "cpu": "Sampling… · 2 active / 2 configured"
+      }
+    },
+    {
+      "name": "glimmer launches from Browser and presents real guest framebuffer pixels",
+      "result": "PASS",
+      "elapsedMs": 546,
+      "detail": {
+        "launchMs": 165,
+        "status": "Glimmer is running in Linux.",
+        "desktop": "glimmer-desktop.png"
+      }
+    },
+    {
+      "name": "guest framebuffer receives keyboard input and the guest emits PCM samples",
+      "result": "PASS",
+      "elapsedMs": 124,
+      "detail": {
+        "guestPcmFrames": 3782,
+        "webAudioScheduledFrames": 3782,
+        "screenshot": "glimmer-software.png"
+      }
+    },
+    {
+      "name": "Terminal input and metrics with guest app running",
+      "result": "PASS",
+      "elapsedMs": 363,
+      "detail": {
+        "terminalResponse": {
+          "samplesMs": [
+            87,
+            84,
+            84
+          ],
+          "medianMs": 84
+        },
+        "appProcess": "glimmer",
+        "hostLoad1m": 8.0791015625,
+        "renderers": [
+          {
+            "pid": 300,
+            "rssKiB": 66784
+          },
+          {
+            "pid": 295,
+            "rssKiB": 63440
+          },
+          {
+            "pid": 280,
+            "rssKiB": 1099040
+          },
+          {
+            "pid": 787,
+            "rssKiB": 63248
+          },
+          {
+            "pid": 297,
+            "rssKiB": 63344
+          },
+          {
+            "pid": 278,
+            "rssKiB": 85216
+          }
+        ],
+        "rendererRssKiB": 1441072,
+        "guestMeasured": "30.8 MiB / 986.0 MiB",
+        "configured": "1024 MiB allocated / 1024 MiB configured",
+        "layerfsLinear": "29.6 MiB / 512.0 MiB cap",
+        "cpu": "Sampling… · 2 active / 2 configured"
+      }
+    },
+    {
+      "name": "guest app remains visible at a narrow viewport",
+      "result": "PASS",
+      "elapsedMs": 58,
+      "detail": "glimmer-narrow.png"
+    },
+    {
+      "name": "guest app closes and terminal returns focus",
+      "result": "PASS",
+      "elapsedMs": 172,
+      "detail": {
+        "terminalMs": 84
+      }
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:47672/",
+    "http://127.0.0.1:47672/vendor/xterm/xterm.css",
+    "http://127.0.0.1:47672/app.css",
+    "http://127.0.0.1:47672/desktop.css",
+    "http://127.0.0.1:47672/pi.css",
+    "http://127.0.0.1:47672/files.css",
+    "http://127.0.0.1:47672/browser.css",
+    "http://127.0.0.1:47672/system.css",
+    "http://127.0.0.1:47672/app.mjs",
+    "http://127.0.0.1:47672/vendor/xterm/xterm.mjs",
+    "http://127.0.0.1:47672/vendor/xterm/addon-fit.mjs",
+    "http://127.0.0.1:47672/guest-client.mjs",
+    "http://127.0.0.1:47672/desktop-shell.mjs",
+    "http://127.0.0.1:47672/extra-pty.mjs",
+    "http://127.0.0.1:47672/guest-worker.mjs",
+    "http://127.0.0.1:47672/terminal-config.json",
+    "http://127.0.0.1:47672/favicon.ico",
+    "http://127.0.0.1:47672/system-app.mjs",
+    "http://127.0.0.1:47672/browser-app.mjs",
+    "http://127.0.0.1:47672/guest-browser/graphics-app.mjs",
+    "http://127.0.0.1:47672/favicon.ico"
+  ],
+  "errors": [],
+  "failedResponses": [],
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "bootToPromptMs": 1913,
+  "graphicsProgress": [
+    "Starting Glimmer…",
+    "Glimmer is running in Linux."
+  ],
+  "ok": true,
+  "ended": "2026-12-05T11:54:47.814Z"
+}

@@ -1,0 +1,237 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "started": "2026-12-05T11:59:57.089Z",
+  "checks": [
+    {
+      "name": "boot and initial Bash activity without graphical assets",
+      "result": "PASS",
+      "elapsedMs": 277,
+      "detail": {
+        "terminalResponse": {
+          "samplesMs": [
+            85,
+            84,
+            85
+          ],
+          "medianMs": 85
+        },
+        "hostLoad1m": 4.48388671875,
+        "renderers": [
+          {
+            "pid": 32388,
+            "rssKiB": 64304
+          },
+          {
+            "pid": 32370,
+            "rssKiB": 1091008
+          },
+          {
+            "pid": 32369,
+            "rssKiB": 113168
+          }
+        ],
+        "rendererRssKiB": 1268480,
+        "guestMeasured": "31.0 MiB / 986.0 MiB",
+        "configured": "1024 MiB allocated / 1024 MiB configured",
+        "layerfsLinear": "29.6 MiB / 512.0 MiB cap",
+        "cpu": "Sampling… · 2 active / 2 configured"
+      }
+    },
+    {
+      "name": "editor launches from Browser and presents real guest Wayland pixels",
+      "result": "PASS",
+      "elapsedMs": 4859,
+      "detail": {
+        "launchMs": 4572,
+        "status": "Mousepad is running in Wayland.",
+        "desktop": "editor-desktop.png"
+      }
+    },
+    {
+      "name": "Mousepad keyboard edit and native Save write exact bytes to LayerFS",
+      "result": "PASS",
+      "elapsedMs": 1488,
+      "detail": {
+        "file": "editor-chrome.txt",
+        "bytes": 12,
+        "sink": {
+          "tag": "DIV",
+          "editable": true
+        },
+        "preview": "mousepad-edit.png"
+      }
+    },
+    {
+      "name": "Terminal input and metrics with guest app running",
+      "result": "PASS",
+      "elapsedMs": 354,
+      "detail": {
+        "terminalResponse": {
+          "samplesMs": [
+            85,
+            84,
+            85
+          ],
+          "medianMs": 85
+        },
+        "appProcess": "mousepad",
+        "hostLoad1m": 4.68505859375,
+        "renderers": [
+          {
+            "pid": 32388,
+            "rssKiB": 64240
+          },
+          {
+            "pid": 32370,
+            "rssKiB": 1278336
+          },
+          {
+            "pid": 32369,
+            "rssKiB": 113104
+          }
+        ],
+        "rendererRssKiB": 1455680,
+        "guestMeasured": "51.6 MiB / 986.0 MiB",
+        "configured": "1024 MiB allocated / 1024 MiB configured",
+        "layerfsLinear": "29.6 MiB / 512.0 MiB cap",
+        "cpu": "19.1% · 2 active / 2 configured"
+      }
+    },
+    {
+      "name": "guest app remains visible at a narrow viewport",
+      "result": "PASS",
+      "elapsedMs": 210,
+      "detail": {
+        "guestWidth": 461,
+        "surfaceWidth": 366,
+        "panning": true,
+        "scrollLeftAfterPan": 95,
+        "screenshot": "editor-narrow.png",
+        "rightSide": "editor-narrow-right.png"
+      }
+    },
+    {
+      "name": "guest app closes and terminal returns focus",
+      "result": "PASS",
+      "elapsedMs": 178,
+      "detail": {
+        "terminalMs": 85
+      }
+    }
+  ],
+  "requests": [
+    "http://127.0.0.1:47672/",
+    "http://127.0.0.1:47672/vendor/xterm/xterm.css",
+    "http://127.0.0.1:47672/app.css",
+    "http://127.0.0.1:47672/desktop.css",
+    "http://127.0.0.1:47672/pi.css",
+    "http://127.0.0.1:47672/files.css",
+    "http://127.0.0.1:47672/browser.css",
+    "http://127.0.0.1:47672/system.css",
+    "http://127.0.0.1:47672/app.mjs",
+    "http://127.0.0.1:47672/vendor/xterm/xterm.mjs",
+    "http://127.0.0.1:47672/vendor/xterm/addon-fit.mjs",
+    "http://127.0.0.1:47672/guest-client.mjs",
+    "http://127.0.0.1:47672/desktop-shell.mjs",
+    "http://127.0.0.1:47672/extra-pty.mjs",
+    "http://127.0.0.1:47672/guest-worker.mjs",
+    "http://127.0.0.1:47672/terminal-config.json",
+    "http://127.0.0.1:47672/favicon.ico",
+    "http://127.0.0.1:47672/browser-app.mjs",
+    "http://127.0.0.1:47672/system-app.mjs",
+    "http://127.0.0.1:47672/guest-browser/graphics-app.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/client.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/engine.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/view.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/input.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/wm.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/clipboard.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/dnd.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/link-ws.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/present.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/remote-core.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/link-stream.mjs",
+    "http://127.0.0.1:47672/guest-browser/wland/wland.wasm"
+  ],
+  "errors": [],
+  "failedResponses": [],
+  "chrome": {
+    "protocolVersion": "1.3",
+    "product": "Chrome/158.0.8127.108",
+    "revision": "@5ff9b21a37fbc784561076fb23670ae4694bb605",
+    "userAgent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+    "jsVersion": "15.8.62.84"
+  },
+  "bootToPromptMs": 1668,
+  "graphicsProgress": [
+    "Starting Mousepad…",
+    "Opening mousepad in Wayland…",
+    "(mousepad:216): dbind-WARNING **: 12:00:00.640: AT-SPI: Error retrieving accessibility bus address: org.freedesktop.DBus.Error.ServiceUnknown: The name org.a11y.Bus was not provided by any .service files",
+    "dbus-daemon[215]: [session uid=0 pid=215 pidfd=5] Activating service name='ca.desrt.dconf' requested by ':1.0' (uid=0 pid=216 comm=\"mousepad --disable-server -- /workspaces/terminal-\")",
+    "Mousepad is running in Wayland."
+  ],
+  "mousepadKeyboard": {
+    "sink": {
+      "tag": "DIV",
+      "editable": true
+    },
+    "clickPoint": {
+      "x": 232,
+      "y": 406,
+      "hit": "<div data-wland-hit=\"c1s21\" style=\"position: absolute; pointer-events: auto; left: 0px; top: 0px; wi"
+    },
+    "events": [
+      {
+        "code": "KeyL",
+        "editable": true
+      },
+      {
+        "code": "KeyA",
+        "editable": true
+      },
+      {
+        "code": "KeyY",
+        "editable": true
+      },
+      {
+        "code": "KeyE",
+        "editable": true
+      },
+      {
+        "code": "KeyR",
+        "editable": true
+      },
+      {
+        "code": "KeyF",
+        "editable": true
+      },
+      {
+        "code": "KeyS",
+        "editable": true
+      },
+      {
+        "code": "KeyS",
+        "editable": true
+      },
+      {
+        "code": "KeyA",
+        "editable": true
+      },
+      {
+        "code": "KeyV",
+        "editable": true
+      },
+      {
+        "code": "KeyE",
+        "editable": true
+      },
+      {
+        "code": "Enter",
+        "editable": true
+      }
+    ],
+    "editedTitle": "*/workspaces/terminal-main-1308d3b7/editor-chrome.txt - Mousepad"
+  },
+  "ok": true,
+  "ended": "2026-12-05T12:00:06.857Z"
+}

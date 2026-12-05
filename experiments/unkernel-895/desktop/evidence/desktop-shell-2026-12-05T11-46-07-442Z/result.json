@@ -1,0 +1,82 @@
+{
+  "scope": "shell",
+  "url": "http://127.0.0.1:47672/",
+  "startedAt": "2026-12-05T11:46:07.443Z",
+  "checks": [
+    {
+      "name": "Fresh Chrome navigation reaches a real mounted Bash prompt",
+      "status": "PASS",
+      "elapsedMs": 195,
+      "result": {
+        "promptMs": 1794,
+        "inputRoundTripMs": 64,
+        "renderers": [
+          {
+            "pid": 41646,
+            "rssKiB": 62272
+          },
+          {
+            "pid": 41644,
+            "rssKiB": 1115280
+          },
+          {
+            "pid": 41643,
+            "rssKiB": 114240
+          }
+        ],
+        "load": "19:46  up 11 days, 18:19, 1 user, load averages: 10.80 7.83 6.74"
+      }
+    },
+    {
+      "name": "Desktop shortcuts, keyboard Start, and accessible focus",
+      "status": "PASS",
+      "elapsedMs": 216
+    },
+    {
+      "name": "Drag, resize, snap, maximize, minimize and Show Desktop",
+      "status": "PASS",
+      "elapsedMs": 515
+    },
+    {
+      "name": "System shows live kernel, LayerFS, storage, and network measurements",
+      "status": "PASS",
+      "elapsedMs": 171,
+      "result": {
+        "CPU activity": "0.9% · 2 active / 2 configured",
+        "Linux memory in use": "30.7 MiB / 986.0 MiB",
+        "Guest allocation": "1024 MiB allocated / 1024 MiB configured",
+        "LayerFS linear memory": "29.6 MiB / 512.0 MiB cap",
+        "Workspace OPFS files": "402 KiB in 5 files",
+        "Browser origin storage": "7.9 MiB used · 10.01 GiB quota",
+        "Guest network": "Debian package mirror and guest loopback",
+        "Network traffic since boot": "RX 1 KiB · TX 1 KiB",
+        "Guest socket traffic since boot": "Host received 5 KiB · sent 716 KiB",
+        "PTY sessions": "1 · 1 mounted Workspaces",
+        "Guest disk overlay": "Saved in OPFS · 7.5 MiB"
+      }
+    },
+    {
+      "name": "System, Start and Terminal fit at 320, 375, 414 and 768 px",
+      "status": "PASS",
+      "elapsedMs": 2699
+    }
+  ],
+  "errors": [],
+  "photos": [
+    "boot.png",
+    "terminal.png",
+    "desktop.png",
+    "system.png",
+    "system-320.png",
+    "system-375.png",
+    "system-414.png",
+    "system-768.png",
+    "desktop-narrow.png",
+    "start-narrow.png",
+    "terminal-narrow.png",
+    "boot-narrow.png"
+  ],
+  "status": "PASS",
+  "chrome": "158.0.8127.108",
+  "finishedAt": "2026-12-05T11:46:14.566Z"
+}

@@ -1,0 +1,117 @@
+{
+  "verdict": "PASS",
+  "url": "http://127.0.0.1:47672/",
+  "browser": "Chrome/158.0.8127.108",
+  "branch": "desktop-qualification",
+  "directory": "files-mxacg08c",
+  "firstWorkspace": "files-mxacg08c-a",
+  "secondWorkspace": "files-mxacg08c-b",
+  "startedAt": "2026-12-05T11:43:11.151Z",
+  "checks": [
+    {
+      "name": "Default Terminal and Files open through the desktop Start menu",
+      "status": "PASS",
+      "ms": 2979,
+      "details": "terminal-demo / work / terminal-main"
+    },
+    {
+      "name": "Files shows real Workspace directory contents and navigates a folder",
+      "status": "PASS",
+      "ms": 1199,
+      "details": "Workspace\n/\nfiles-mxacg08c"
+    },
+    {
+      "name": "Upload streams repeatable binary bytes into the Workspace and opens the containing path in Terminal",
+      "status": "PASS",
+      "ms": 551,
+      "details": {
+        "size": 131319,
+        "sha256": "7f737c2ac14e715eeae78236de61b05c1630d70da8ec049906cf3c702c01880e"
+      }
+    },
+    {
+      "name": "Open in Pi carries the exact Workspace and file from Files",
+      "status": "PASS",
+      "ms": 325,
+      "details": "terminal-notes / desktop-qualification / files-mxacg08c-a"
+    },
+    {
+      "name": "Download streams the same bytes and saves through Chrome",
+      "status": "PASS",
+      "ms": 332,
+      "details": {
+        "size": 131319,
+        "sha256": "7f737c2ac14e715eeae78236de61b05c1630d70da8ec049906cf3c702c01880e",
+        "chromeDownloadState": "completed"
+      }
+    },
+    {
+      "name": "An existing file is protected and the transfer view reports the refusal",
+      "status": "PASS",
+      "ms": 214,
+      "details": "bytes ᚠ.bin • Cannot save bytes ᚠ.bin: File exists"
+    },
+    {
+      "name": "An active upload cancels cleanly without a new Workspace file",
+      "status": "PASS",
+      "ms": 276,
+      "details": "3 items"
+    },
+    {
+      "name": "Workspace diff compares the actual guest file against its Store base",
+      "status": "PASS",
+      "ms": 547,
+      "details": "Base 1282ec38e644 · Missing → Workspace · File • 23 B • 0644\n\n+ initial workspace line\n"
+    },
+    {
+      "name": "Explicit Commit, history and Update follow real Store heads and bytes",
+      "status": "PASS",
+      "ms": 1637,
+      "details": {
+        "status": "Committed 1262e610cbfa.",
+        "updated": "Updated to 1262e610cbfa.",
+        "rereadSha256": "7f737c2ac14e715eeae78236de61b05c1630d70da8ec049906cf3c702c01880e"
+      }
+    },
+    {
+      "name": "The Store returns a real merge conflict on two divergent Workspace drafts",
+      "status": "PASS",
+      "ms": 1031,
+      "details": "Conflicting changes\n\nBranch head 12f5437e6dd7 • Workspace base 1262e610cbfa\n\n/files-mxacg08c/review.txt"
+    },
+    {
+      "name": "Files fits narrow screens and keyboard tabs reveal the review",
+      "status": "PASS",
+      "ms": 78,
+      "details": [
+        {
+          "cssViewport": 390,
+          "appWidth": 382,
+          "horizontalPageOverflow": false
+        },
+        {
+          "cssViewport": 320,
+          "appWidth": 312,
+          "horizontalPageOverflow": false
+        },
+        {
+          "cssViewport": 375,
+          "appWidth": 312,
+          "horizontalPageOverflow": false
+        },
+        {
+          "cssViewport": 414,
+          "appWidth": 312,
+          "horizontalPageOverflow": false
+        },
+        {
+          "cssViewport": 768,
+          "appWidth": 312,
+          "horizontalPageOverflow": false
+        }
+      ]
+    }
+  ],
+  "browserErrors": [],
+  "finishedAt": "2026-12-05T11:43:21.067Z"
+}

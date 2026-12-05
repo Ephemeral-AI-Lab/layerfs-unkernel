@@ -1,0 +1,35 @@
+{
+  "url": "http://127.0.0.1:47672/",
+  "chrome": "158.0.8127.108",
+  "status": "PASS",
+  "samples": {
+    "idle": {
+      "cpuPercent": 0.2,
+      "activeCpus": 2,
+      "configuredCpus": 2,
+      "usedMiB": 31.2,
+      "usableMiB": 986,
+      "allocatedMiB": 1024,
+      "configuredMiB": 1024
+    },
+    "loaded": {
+      "cpuPercent": 47.4,
+      "activeCpus": 2,
+      "configuredCpus": 2,
+      "usedMiB": 166.6,
+      "usableMiB": 986,
+      "allocatedMiB": 1024,
+      "configuredMiB": 1024
+    },
+    "recovered": {
+      "cpuPercent": 0.6,
+      "activeCpus": 2,
+      "configuredCpus": 2,
+      "usedMiB": 42.5,
+      "usableMiB": 986,
+      "allocatedMiB": 1024,
+      "configuredMiB": 1024
+    }
+  },
+  "errors": []
+}

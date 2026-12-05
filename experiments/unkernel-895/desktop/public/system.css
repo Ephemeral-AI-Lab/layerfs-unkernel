@@ -1,0 +1,26 @@
+.desktop-app-error { margin: 12px; }
+.system-app { margin: 0; padding: 14px; display: grid; gap: 9px; background: var(--paper); min-height: 100%; }
+.system-app .system-heading { position: relative; border-bottom: 1px solid var(--edge); padding: 2px 85px 9px 0; }
+.system-app h3 { margin: 0; font-size: 21px; color: var(--desk-heading); }
+.system-app .system-heading p { margin: 2px 0 0; }
+.system-state { position: absolute; inset: 4px 0 auto auto; padding: 3px 8px; background: var(--desk-active); }
+.system-status { min-height: 1.25em; margin: 0; }
+.system-status[data-error="true"] { color: var(--shadow); font-weight: 700; }
+.system-app section { padding: 8px 9px; border: 1px solid var(--edge); min-width: 0; }
+.system-app h4 { margin: 0 0 7px; font-size: 13px; color: var(--desk-heading); }
+.system-metrics { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 0 14px; }
+.system-metrics > div { padding: 5px 0; min-width: 0; border-top: 1px solid var(--desk-active); }
+.system-metrics dt { font-size: 11px; font-weight: 700; }
+.system-metrics dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.system-sampled { margin: 7px 0; font-size: 11px; }
+.system-startup,.system-buttons { display: flex; align-items: end; flex-wrap: wrap; gap: 7px; }
+.system-startup label:not(.system-checkbox) { display: grid; gap: 3px; }
+.system-startup select { min-height: 30px; }
+.system-checkbox { display: flex; align-items: center; gap: 4px; min-height: 29px; }
+.system-transfers { list-style: none; padding: 0; margin: 0; }
+.system-transfers li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; margin: 4px 0; }
+.system-transfers strong { overflow-wrap: anywhere; }
+@media (max-width: 390px) {
+  .system-app { padding: 8px; }
+  .system-app section { padding: 7px; }
+}
